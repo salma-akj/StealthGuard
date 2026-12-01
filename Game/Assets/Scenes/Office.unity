@@ -1207,9 +1207,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1674800835}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9902015f0b7b09e41b8ad74e321983bd, type: 3}
+  m_Script: {fileID: 11500000, guid: 0e4eddeec4b97a14092c3a2badb2edb5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NavigationTest
+  m_EditorClassIdentifier: Assembly-CSharp::GuardController
+  currentState: 0
+  waypoints:
+  - {fileID: 509705546}
+  - {fileID: 1813492123}
+  - {fileID: 860707039}
+  - {fileID: 212689395}
+  waitTime: 2
 --- !u!1 &1694300144
 GameObject:
   m_ObjectHideFlags: 0
