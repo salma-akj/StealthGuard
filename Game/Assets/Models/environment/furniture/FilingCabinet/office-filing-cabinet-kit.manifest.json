@@ -1,0 +1,639 @@
+{
+  "schema_version": "2.4",
+  "kind": "kit",
+  "asset_id": "office-filing-cabinet-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_lateral-three-Labels-lateral-three_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_lateral-three_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_lateral-three_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_lateral-three_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-four-Labels-vertical-four_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-four_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-four_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-four_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-three-Labels-vertical-three_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-three_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-three_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-three_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open-Labels-vertical-two-open_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/office-filing-cabinet-kit.png",
+  "pieces": [
+    {
+      "id": "vertical-two-open",
+      "file": "office-filing-cabinet-kit_vertical-two-open.fbx",
+      "triangles": 3208,
+      "children": [
+        {
+          "name": "V2_D1_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.08
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V2_D2_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.378
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-two-open",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-two-open-Labels-vertical-two-open",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-two-open-Labels-vertical-two-open_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.65,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-filing-cabinet-kit_vertical-two-open.png"
+    },
+    {
+      "id": "vertical-three",
+      "file": "office-filing-cabinet-kit_vertical-three.fbx",
+      "triangles": 4568,
+      "children": [
+        {
+          "name": "V3_D1_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.08
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V3_D2_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.3837
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V3_D3_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.6873
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-three",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-three_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-three_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-three_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-three-Labels-vertical-three",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-three-Labels-vertical-three_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.65,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-filing-cabinet-kit_vertical-three.png"
+    },
+    {
+      "id": "vertical-four",
+      "file": "office-filing-cabinet-kit_vertical-four.fbx",
+      "triangles": 5972,
+      "children": [
+        {
+          "name": "V4_D1_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.08
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V4_D2_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.3877
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V4_D3_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            0.6955
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "V4_D4_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.31,
+            1.0033
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.37333333333333335,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-four",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-four_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-four_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-four_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-filing-cabinet-kit_vertical-four-Labels-vertical-four",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_vertical-four-Labels-vertical-four_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.65,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-filing-cabinet-kit_vertical-four.png"
+    },
+    {
+      "id": "lateral-three",
+      "file": "office-filing-cabinet-kit_lateral-three.fbx",
+      "triangles": 4568,
+      "children": [
+        {
+          "name": "LT_D1_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.225,
+            0.08
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.24,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "LT_D2_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.225,
+            0.4153
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.24,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        },
+        {
+          "name": "LT_D3_Front",
+          "render_class": "separate",
+          "origin": [
+            0.0,
+            -0.225,
+            0.7507
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y",
+            "slide_open_m": -0.24,
+            "slide_note": "Rest closed; translate along local Y by negative slide_open_m, outward to front -Y. Tray, moving rails, pocket and label follow; fixed rails and crossmember stay."
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-filing-cabinet-kit_lateral-three",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_lateral-three_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_lateral-three_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_lateral-three_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-filing-cabinet-kit_lateral-three-Labels-lateral-three",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-filing-cabinet-kit_lateral-three-Labels-lateral-three_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.65,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-filing-cabinet-kit_lateral-three.png"
+    }
+  ]
+}
