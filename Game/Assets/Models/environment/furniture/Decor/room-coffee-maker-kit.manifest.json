@@ -1,0 +1,277 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "room-coffee-maker-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_room-coffee-maker-kit_drip-maker_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_drip-maker_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_dripper_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_dripper_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_dripper_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_electric-mill_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_electric-mill_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_pour-server_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-coffee-maker-kit_pour-server_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/room-coffee-maker-kit.png",
+  "pieces": [
+    {
+      "id": "drip-maker",
+      "file": "room-coffee-maker-kit_drip-maker.fbx",
+      "triangles": 3864,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-coffee-maker-kit_drip-maker",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_drip-maker_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_drip-maker_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-coffee-maker-kit_drip-maker.png"
+    },
+    {
+      "id": "electric-mill",
+      "file": "room-coffee-maker-kit_electric-mill.fbx",
+      "triangles": 728,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-coffee-maker-kit_electric-mill",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_electric-mill_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_electric-mill_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-coffee-maker-kit_electric-mill.png"
+    },
+    {
+      "id": "dripper",
+      "file": "room-coffee-maker-kit_dripper.fbx",
+      "triangles": 1292,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-coffee-maker-kit_dripper",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_dripper_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_dripper_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_dripper_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-coffee-maker-kit_dripper.png"
+    },
+    {
+      "id": "pour-server",
+      "file": "room-coffee-maker-kit_pour-server.fbx",
+      "triangles": 1532,
+      "children": [
+        {
+          "name": "PS_Body",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_room-coffee-maker-kit_pour-server-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": false,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_pour-server_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_pour-server_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 0.24,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-coffee-maker-kit_pour-server",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_pour-server_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-coffee-maker-kit_pour-server_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-coffee-maker-kit_pour-server.png"
+    }
+  ]
+}

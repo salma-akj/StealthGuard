@@ -1,0 +1,387 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "office-writing-board-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_office-writing-board-kit_cork-board-SlotCork_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_cork-board_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_cork-board_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_flip-chart-SlotPaperPad_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_flip-chart_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_flip-chart_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_rotating-SlotWhiteboardBack_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_rotating_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_rotating_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_stand-SlotWhiteboard_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_stand_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-writing-board-kit_stand_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/office-writing-board-kit.png",
+  "pieces": [
+    {
+      "id": "stand",
+      "file": "office-writing-board-kit_stand.fbx",
+      "triangles": 2456,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-writing-board-kit_stand",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_stand_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_stand_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-writing-board-kit_stand-SlotWhiteboard",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_stand-SlotWhiteboard_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.18,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-writing-board-kit_stand.png"
+    },
+    {
+      "id": "rotating",
+      "file": "office-writing-board-kit_rotating.fbx",
+      "triangles": 2896,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-writing-board-kit_rotating",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_rotating_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_rotating_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-writing-board-kit_rotating-SlotWhiteboard",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_stand-SlotWhiteboard_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.18,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-writing-board-kit_rotating-SlotWhiteboardBack",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_rotating-SlotWhiteboardBack_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.18,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-writing-board-kit_rotating.png"
+    },
+    {
+      "id": "flip-chart",
+      "file": "office-writing-board-kit_flip-chart.fbx",
+      "triangles": 480,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-writing-board-kit_flip-chart",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_flip-chart_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_flip-chart_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-writing-board-kit_flip-chart-SlotPaperPad",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_flip-chart-SlotPaperPad_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.85,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-writing-board-kit_flip-chart.png"
+    },
+    {
+      "id": "cork-board",
+      "file": "office-writing-board-kit_cork-board.fbx",
+      "triangles": 2168,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-writing-board-kit_cork-board",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_cork-board_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_cork-board_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-writing-board-kit_cork-board-SlotCork",
+          "route": "custom",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-writing-board-kit_cork-board-SlotCork_BaseColor.png"
+            }
+          ],
+          "factors": {
+            "roughness": 0.88,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-writing-board-kit_cork-board.png"
+    }
+  ]
+}
