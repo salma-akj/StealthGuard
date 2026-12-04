@@ -1,0 +1,334 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "room-houseplant-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_room-houseplant-kit_echeveria_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_echeveria_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_echeveria_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_monstera_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_monstera_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_monstera_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_rubber-plant_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_rubber-plant_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-houseplant-kit_rubber-plant_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/room-houseplant-kit.png",
+  "pieces": [
+    {
+      "id": "rubber-plant",
+      "file": "room-houseplant-kit_rubber-plant.fbx",
+      "triangles": 888,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-houseplant-kit_rubber-plant",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-houseplant-kit_rubber-plant-cutout",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_rubber-plant_ORM.png"
+            }
+          ],
+          "alpha_cutoff": 0.5,
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-houseplant-kit_rubber-plant.png"
+    },
+    {
+      "id": "monstera",
+      "file": "room-houseplant-kit_monstera.fbx",
+      "triangles": 970,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-houseplant-kit_monstera",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_monstera_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_monstera_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_monstera_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-houseplant-kit_monstera-cutout",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_room-houseplant-kit_monstera_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_monstera_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_monstera_ORM.png"
+            }
+          ],
+          "alpha_cutoff": 0.5,
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-houseplant-kit_monstera.png"
+    },
+    {
+      "id": "echeveria",
+      "file": "room-houseplant-kit_echeveria.fbx",
+      "triangles": 1112,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_room-houseplant-kit_echeveria",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_echeveria_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_echeveria_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_echeveria_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-houseplant-kit_echeveria-cutout",
+          "route": "prop",
+          "render_class": "cutout",
+          "alpha_mode": "MASK",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "uses_alpha": true,
+              "file": "Textures/T_room-houseplant-kit_echeveria_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_echeveria_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-houseplant-kit_echeveria_ORM.png"
+            }
+          ],
+          "alpha_cutoff": 0.5,
+          "factors": {
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/room-houseplant-kit_echeveria.png"
+    }
+  ]
+}

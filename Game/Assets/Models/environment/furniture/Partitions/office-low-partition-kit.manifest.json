@@ -1,0 +1,473 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "office-low-partition-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_office-low-partition-kit_acrylic-panel_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_acrylic-panel_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_acrylic-panel_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_connector-post_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_connector-post_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_fabric-panel_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_fabric-panel_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_fabric-panel_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_stabilizer-foot_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-low-partition-kit_stabilizer-foot_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/office-low-partition-kit.png",
+  "pieces": [
+    {
+      "id": "fabric-panel",
+      "file": "office-low-partition-kit_fabric-panel.fbx",
+      "triangles": 396,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-low-partition-kit_fabric-panel",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_fabric-panel_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_fabric-panel_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_fabric-panel_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-low-partition-kit_fabric-panel.png"
+    },
+    {
+      "id": "acrylic-panel",
+      "file": "office-low-partition-kit_acrylic-panel.fbx",
+      "triangles": 660,
+      "children": [
+        {
+          "name": "GLS_Upper_Infill",
+          "render_class": "separate"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-low-partition-kit_acrylic-panel",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_acrylic-panel_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_acrylic-panel_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_acrylic-panel_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_office-low-partition-kit_acrylic-panel-Acrylic",
+          "route": "custom",
+          "render_class": "emissive",
+          "alpha_mode": "BLEND",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.7157,
+              0.7605,
+              0.7529,
+              1.0
+            ],
+            "roughness": 0.3,
+            "metallic": 0.0,
+            "alpha": 0.38,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-low-partition-kit_acrylic-panel.png"
+    },
+    {
+      "id": "stabilizer-foot",
+      "file": "office-low-partition-kit_stabilizer-foot.fbx",
+      "triangles": 176,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-low-partition-kit_stabilizer-foot",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_stabilizer-foot_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_stabilizer-foot_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-low-partition-kit_stabilizer-foot.png"
+    },
+    {
+      "id": "connector-post",
+      "file": "office-low-partition-kit_connector-post.fbx",
+      "triangles": 132,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-low-partition-kit_connector-post",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_connector-post_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-low-partition-kit_connector-post_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-low-partition-kit_connector-post.png"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "straight",
+      "name": "直線連結",
+      "coordinates": "fbx",
+      "triangles": 1540,
+      "instances": [
+        {
+          "piece": "fabric-panel",
+          "position": [
+            -0.4775,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "acrylic-panel",
+          "position": [
+            0.4775,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            -0.8075,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "connector-post",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            0.8075,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        }
+      ],
+      "preview": "Previews/Assemblies/office-low-partition-kit_straight.png"
+    },
+    {
+      "id": "l-layout",
+      "name": "L字連結",
+      "coordinates": "fbx",
+      "triangles": 1540,
+      "instances": [
+        {
+          "piece": "fabric-panel",
+          "position": [
+            -0.4775,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "acrylic-panel",
+          "position": [
+            0.0,
+            0.0,
+            -0.4775
+          ],
+          "yaw_deg": 90.0
+        },
+        {
+          "piece": "connector-post",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            -0.8075,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            0.0,
+            0.0,
+            -0.8075
+          ],
+          "yaw_deg": 90.0
+        }
+      ],
+      "preview": "Previews/Assemblies/office-low-partition-kit_l-layout.png"
+    },
+    {
+      "id": "u-layout",
+      "name": "U字連結",
+      "coordinates": "fbx",
+      "triangles": 2508,
+      "instances": [
+        {
+          "piece": "fabric-panel",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "acrylic-panel",
+          "position": [
+            -0.4775,
+            0.0,
+            -0.4775
+          ],
+          "yaw_deg": 90.0
+        },
+        {
+          "piece": "acrylic-panel",
+          "position": [
+            0.4775,
+            0.0,
+            -0.4775
+          ],
+          "yaw_deg": 90.0
+        },
+        {
+          "piece": "connector-post",
+          "position": [
+            -0.4775,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "connector-post",
+          "position": [
+            0.4775,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            -0.4775,
+            0.0,
+            -0.8075
+          ],
+          "yaw_deg": 90.0
+        },
+        {
+          "piece": "stabilizer-foot",
+          "position": [
+            0.4775,
+            0.0,
+            -0.8075
+          ],
+          "yaw_deg": 90.0
+        }
+      ],
+      "preview": "Previews/Assemblies/office-low-partition-kit_u-layout.png"
+    }
+  ]
+}
