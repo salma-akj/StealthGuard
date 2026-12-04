@@ -1,0 +1,348 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "office-executive-desk-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_office-executive-desk-kit_double-pedestal_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-executive-desk-kit_double-pedestal_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-executive-desk-kit_four-leg_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-executive-desk-kit_four-leg_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_office-executive-desk-kit_right-return_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_office-executive-desk-kit_right-return_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/office-executive-desk-kit.png",
+  "pieces": [
+    {
+      "id": "double-pedestal",
+      "file": "office-executive-desk-kit_double-pedestal.fbx",
+      "triangles": 2284,
+      "children": [
+        {
+          "name": "DP_PedL_Drawer1",
+          "render_class": "separate",
+          "origin": [
+            -0.61,
+            0.374,
+            0.084
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "DP_PedL_Drawer2",
+          "render_class": "separate",
+          "origin": [
+            -0.61,
+            0.374,
+            0.369
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "DP_PedL_Drawer3",
+          "render_class": "separate",
+          "origin": [
+            -0.61,
+            0.374,
+            0.537
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "DP_PedR_Drawer1",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            0.374,
+            0.084
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "DP_PedR_Drawer2",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            0.374,
+            0.369
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "DP_PedR_Drawer3",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            0.374,
+            0.537
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-executive-desk-kit_double-pedestal",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_double-pedestal_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_double-pedestal_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-executive-desk-kit_double-pedestal.png"
+    },
+    {
+      "id": "right-return",
+      "file": "office-executive-desk-kit_right-return.fbx",
+      "triangles": 1572,
+      "children": [
+        {
+          "name": "LR_PedL_Drawer1",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            -0.126,
+            0.084
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "LR_PedL_Drawer2",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            -0.126,
+            0.369
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        },
+        {
+          "name": "LR_PedL_Drawer3",
+          "render_class": "separate",
+          "origin": [
+            0.61,
+            -0.126,
+            0.537
+          ],
+          "rotation_euler_deg": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "articulation": {
+            "slide_axis": "local Y (signed metres; negative = front -Y, positive = front +Y)",
+            "slide_open_m": 0.46,
+            "slide_note": "rest pose closed; translate along local Y; executive desks face +Y; fixed carcass and return stay in place"
+          }
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_office-executive-desk-kit_right-return",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_right-return_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_right-return_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-executive-desk-kit_right-return.png"
+    },
+    {
+      "id": "four-leg",
+      "file": "office-executive-desk-kit_four-leg.fbx",
+      "triangles": 536,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_office-executive-desk-kit_four-leg",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_four-leg_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_office-executive-desk-kit_four-leg_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/office-executive-desk-kit_four-leg.png"
+    }
+  ]
+}
