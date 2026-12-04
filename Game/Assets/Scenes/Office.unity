@@ -516,7 +516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0a929f20370f8f04d92cb57c8479cf4b, type: 3}
       propertyPath: m_Name
-      value: Ch18_nonPBR
+      value: GUARD
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0a929f20370f8f04d92cb57c8479cf4b, type: 3}
       propertyPath: m_Controller
