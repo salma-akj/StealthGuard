@@ -106,11 +106,11 @@ public class SpyMovement : MonoBehaviour
         velocity.y = verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
-        // --- Animations (no damping: the Animator reacts immediately) ---
+        // --- Animations: the Animator receives the REAL speed (m/s) ---
+        // so the animation always matches the actual movement.
         if (animator != null)
         {
-            float animSpeed = isMoving ? (isRunning ? 3f : 1f) : 0f;
-            animator.SetFloat(SpeedHash, animSpeed);
+            animator.SetFloat(SpeedHash, currentSpeed, 0.05f, Time.deltaTime);
             animator.SetBool(CrouchHash, isCrouching);
         }
     }
