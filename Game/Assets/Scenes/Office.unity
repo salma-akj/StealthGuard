@@ -618,8 +618,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 216504413}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.028499158, y: 0.7449919, z: -0.030844899, w: -0.66575027}
-  m_LocalPosition: {x: 4.8650293, y: 1.4704193, z: 8.506489}
+  m_LocalRotation: {x: -0.18970242, y: 0.69195974, z: -0.19564123, w: -0.66852766}
+  m_LocalPosition: {x: 9.949629, y: 3.4337058, z: 6.498834}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1008,7 +1008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.2698894
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1040,16 +1040,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
       propertyPath: m_Name
-      value: spy
+      value: SpyModel
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: a2698e96b6de44a44984a6eba45dcded, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 90c863fe412408341b34cbe3651920a9, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4467,7 +4471,7 @@ GameObject:
   - component: {fileID: 1542348470}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4481,7 +4485,7 @@ Transform:
   m_GameObject: {fileID: 1542348468}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2.7008898, y: 0, z: 3.800486}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

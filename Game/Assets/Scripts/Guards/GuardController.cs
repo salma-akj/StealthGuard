@@ -31,7 +31,7 @@ public class GuardController : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
-        if (agent == null)
+        /*if (agent == null)
         {
             Debug.LogError("GuardController: NavMeshAgent is missing!");
             enabled = false;
@@ -50,7 +50,7 @@ public class GuardController : MonoBehaviour
             Debug.LogError("GuardController: No waypoints assigned!");
             enabled = false;
             return;
-        }
+        }*/
 
         ChangeState(GuardState.Patrol);
     }
@@ -102,7 +102,7 @@ public class GuardController : MonoBehaviour
             isWaiting = true;
             waitTimer = 0f;
 
-            Debug.Log("Guard reached waypoint " + currentWaypointIndex);
+            //Debug.Log("Guard reached waypoint " + currentWaypointIndex);
         }
     }
 
@@ -115,13 +115,13 @@ public class GuardController : MonoBehaviour
             waypoints[currentWaypointIndex].position
         );
 
-        Debug.Log("Guard moving to waypoint " + currentWaypointIndex);
+       // Debug.Log("Guard moving to waypoint " + currentWaypointIndex);
     }
 
     private void ChangeState(GuardState newState)
     {
         currentState = newState;
 
-        Debug.Log("Guard state changed to: " + newState);
+        //Debug.Log("Guard state changed to: " + newState);
     }
 }
