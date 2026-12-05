@@ -14,11 +14,18 @@ public class SpyMovement : MonoBehaviour
     private CharacterController controller;
     private float verticalVelocity;
 
-    void Start()
+void Start()
+{
+    animator = GetComponentInChildren<Animator>();
+    controller = GetComponent<CharacterController>();
+
+    if (animator == null)
     {
-        animator = GetComponent<Animator>();
-        controller = GetComponent<CharacterController>();
+        Debug.LogError("SpyMovement: No Animator found!");
+        enabled = false;
+        return;
     }
+}
 
     void Update()
     {
