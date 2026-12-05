@@ -639,8 +639,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
   target: {fileID: 0}
-  offset: {x: 0, y: 3, z: -5}
+  height: 4
+  distance: 5
+  yaw: 0
+  targetOffset: {x: 0, y: 0, z: 2}
   smoothTime: 0.15
+  scrollToZoom: 1
+  zoomStep: 1
+  heightLimits: {x: 6, y: 25}
 --- !u!1 &237275514
 GameObject:
   m_ObjectHideFlags: 0
