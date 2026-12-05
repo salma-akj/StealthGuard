@@ -7,10 +7,15 @@ using UnityEngine.InputSystem;
 public class SpyMovement : MonoBehaviour
 {
     [Header("Speeds")]
-    public float walkSpeed = 2f;
-    public float runSpeed = 4f;
+    public float walkSpeed = 1.6f;
+    public float runSpeed = 3.5f;
     public float crouchSpeed = 1f;
-    public float rotationSpeed = 10f;
+
+    [Header("Feel")]
+    public float rotationSpeed = 12f;
+    [Tooltip("How fast the Spy reaches full speed (m/s²). Lower = slower start, hides animation blend.")]
+    public float acceleration = 10f;
+    public float deceleration = 14f;
     public float gravity = -9.81f;
 
     [Header("References")]
@@ -20,6 +25,7 @@ public class SpyMovement : MonoBehaviour
     private CharacterController controller;
     private Animator animator;
     private float verticalVelocity;
+    private float currentSpeed;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int CrouchHash = Animator.StringToHash("IsCrouching");
@@ -70,31 +76,41 @@ public class SpyMovement : MonoBehaviour
         }
 
         bool isMoving = move.sqrMagnitude > 0.01f;
-        float speed = isCrouching ? crouchSpeed : (isRunning ? runSpeed : walkSpeed);
 
-        // --- Rotation ---
+        // --- Target speed + rotation ---
+        float targetSpeed = 0f;
         if (isMoving)
         {
+            targetSpeed = isCrouching ? crouchSpeed : (isRunning ? runSpeed : walkSpeed);
+
             Quaternion targetRotation = Quaternion.LookRotation(move);
             transform.rotation = Quaternion.Slerp(
                 transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+            // Move slower while still turning, so the Spy doesn't slide sideways
+            float alignment = Mathf.Clamp01(Vector3.Dot(transform.forward, move.normalized));
+            targetSpeed *= Mathf.Lerp(0.2f, 1f, alignment);
         }
+
+        // --- Smooth acceleration (matches the animation blend) ---
+        float rate = targetSpeed > currentSpeed ? acceleration : deceleration;
+        currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, rate * Time.deltaTime);
 
         // --- Gravity ---
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
         verticalVelocity += gravity * Time.deltaTime;
 
-        // --- One single Move call ---
-        Vector3 velocity = move * speed;
+        // --- One single Move call, always along the facing direction ---
+        Vector3 velocity = transform.forward * currentSpeed;
         velocity.y = verticalVelocity;
         controller.Move(velocity * Time.deltaTime);
 
-        // --- Animations ---
+        // --- Animations (no damping: the Animator reacts immediately) ---
         if (animator != null)
         {
             float animSpeed = isMoving ? (isRunning ? 3f : 1f) : 0f;
-            animator.SetFloat(SpeedHash, animSpeed, 0.1f, Time.deltaTime);
+            animator.SetFloat(SpeedHash, animSpeed);
             animator.SetBool(CrouchHash, isCrouching);
         }
     }
