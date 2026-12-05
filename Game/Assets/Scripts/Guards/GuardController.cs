@@ -31,8 +31,6 @@ public class GuardController : MonoBehaviour
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
-
-        // Get Animator from the child GUARD model.
         animator = GetComponentInChildren<Animator>();
 
         if (agent == null)
@@ -64,13 +62,36 @@ public class GuardController : MonoBehaviour
         }
 
         ChangeState(GuardState.Patrol);
+        agent.SetDestination(waypoints[currentWaypointIndex].position);
     }
 
     private void Update()
     {
-        // Send the Guard's movement speed to the Animator.
+        // Update Animator movement speed.
         animator.SetFloat("Speed", agent.velocity.magnitude);
 
+        // Keyboard tests.
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            ChangeState(GuardState.Suspicious);
+            agent.isStopped = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            ChangeState(GuardState.Search);
+            agent.isStopped = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            ChangeState(GuardState.Patrol);
+            agent.isStopped = false;
+            isWaiting = false;
+            agent.SetDestination(waypoints[currentWaypointIndex].position);
+        }
+
+        // State behaviour.
         switch (currentState)
         {
             case GuardState.Patrol:
@@ -78,19 +99,15 @@ public class GuardController : MonoBehaviour
                 break;
 
             case GuardState.Suspicious:
-                // We will implement this behaviour next.
                 break;
 
             case GuardState.Chase:
-                // We will implement this behaviour later.
                 break;
 
             case GuardState.Search:
-                // We will implement this behaviour later.
                 break;
 
             case GuardState.Return:
-                // We will implement this behaviour later.
                 break;
         }
     }
@@ -135,6 +152,12 @@ public class GuardController : MonoBehaviour
     private void ChangeState(GuardState newState)
     {
         currentState = newState;
+
+        animator.SetBool("IsSuspicious",
+            newState == GuardState.Suspicious);
+
+        animator.SetBool("IsInvestigating",
+            newState == GuardState.Search);
 
         Debug.Log("Guard state changed to: " + newState);
     }
