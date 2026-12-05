@@ -22,6 +22,7 @@ public class GuardController : MonoBehaviour
     [SerializeField] private float waitTime = 2f;
 
     private NavMeshAgent agent;
+    private Animator animator;
 
     private int currentWaypointIndex = 0;
     private float waitTimer = 0f;
@@ -31,9 +32,19 @@ public class GuardController : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
+        // Get Animator from the child GUARD model.
+        animator = GetComponentInChildren<Animator>();
+
         if (agent == null)
         {
             Debug.LogError("GuardController: NavMeshAgent is missing!");
+            enabled = false;
+            return;
+        }
+
+        if (animator == null)
+        {
+            Debug.LogError("GuardController: Animator is missing!");
             enabled = false;
             return;
         }
@@ -57,6 +68,9 @@ public class GuardController : MonoBehaviour
 
     private void Update()
     {
+        // Send the Guard's movement speed to the Animator.
+        animator.SetFloat("Speed", agent.velocity.magnitude);
+
         switch (currentState)
         {
             case GuardState.Patrol:
