@@ -1,0 +1,1087 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "building-window-door-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_building-window-door-kit_apartment-steel-door_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_apartment-steel-door_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_entrance-door-sidelight_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_entrance-door-sidelight_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_projecting-window-top-hung_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_projecting-window-top-hung_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_projecting-window-vertical_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_projecting-window-vertical_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_roll-shutter-closed_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_roll-shutter-closed_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_roll-shutter-open_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_roll-shutter-open_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_shop-glazed-double-door_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_shop-glazed-double-door_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-07409_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-07409_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-16511_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-16511_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-16520_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-16520_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-transom-11915_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_sliding-window-transom-11915_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_steel-service-door_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_steel-service-door_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-sill-flashing-1690_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-sill-flashing-1690_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-window-hood-1690_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_trim-window-hood-1690_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_window-grille-0780_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_building-window-door-kit_window-grille-0780_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/building-window-door-kit.png",
+  "pieces": [
+    {
+      "id": "sliding-window-16511",
+      "file": "building-window-door-kit_sliding-window-16511.fbx",
+      "triangles": 868,
+      "children": [
+        {
+          "name": "SWA_Glass",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_sliding-window-16511",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-16511_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-16511_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_building-window-door-kit_sliding-window-16511-none-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.16,
+              0.21,
+              0.23,
+              1.0
+            ],
+            "roughness": 0.08,
+            "metallic": 0.0,
+            "alpha": 0.4,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_sliding-window-16511.png"
+    },
+    {
+      "id": "sliding-window-16520",
+      "file": "building-window-door-kit_sliding-window-16520.fbx",
+      "triangles": 868,
+      "children": [
+        {
+          "name": "SWB_Glass",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_sliding-window-16520",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-16520_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-16520_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_building-window-door-kit_sliding-window-16520-none-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.16,
+              0.21,
+              0.23,
+              1.0
+            ],
+            "roughness": 0.08,
+            "metallic": 0.0,
+            "alpha": 0.4,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_sliding-window-16520.png"
+    },
+    {
+      "id": "sliding-window-transom-11915",
+      "file": "building-window-door-kit_sliding-window-transom-11915.fbx",
+      "triangles": 1100,
+      "children": [
+        {
+          "name": "SWD_Glass",
+          "render_class": "transparent"
+        },
+        {
+          "name": "SWD_TransomGlass",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_sliding-window-transom-11915",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-transom-11915_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-transom-11915_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_building-window-door-kit_sliding-window-transom-11915-none-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.16,
+              0.21,
+              0.23,
+              1.0
+            ],
+            "roughness": 0.08,
+            "metallic": 0.0,
+            "alpha": 0.4,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_sliding-window-transom-11915.png"
+    },
+    {
+      "id": "sliding-window-07409",
+      "file": "building-window-door-kit_sliding-window-07409.fbx",
+      "triangles": 868,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_sliding-window-07409",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-07409_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_sliding-window-07409_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_sliding-window-07409.png"
+    },
+    {
+      "id": "window-grille-0780",
+      "file": "building-window-door-kit_window-grille-0780.fbx",
+      "triangles": 704,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_window-grille-0780",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_window-grille-0780_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_window-grille-0780_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_window-grille-0780.png"
+    },
+    {
+      "id": "projecting-window-vertical",
+      "file": "building-window-door-kit_projecting-window-vertical.fbx",
+      "triangles": 588,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_projecting-window-vertical",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_projecting-window-vertical_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_projecting-window-vertical_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_projecting-window-vertical.png"
+    },
+    {
+      "id": "projecting-window-top-hung",
+      "file": "building-window-door-kit_projecting-window-top-hung.fbx",
+      "triangles": 612,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_projecting-window-top-hung",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_projecting-window-top-hung_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_projecting-window-top-hung_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_projecting-window-top-hung.png"
+    },
+    {
+      "id": "entrance-door-sidelight",
+      "file": "building-window-door-kit_entrance-door-sidelight.fbx",
+      "triangles": 1200,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_entrance-door-sidelight",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_entrance-door-sidelight_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_entrance-door-sidelight_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_entrance-door-sidelight.png"
+    },
+    {
+      "id": "apartment-steel-door",
+      "file": "building-window-door-kit_apartment-steel-door.fbx",
+      "triangles": 1100,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_apartment-steel-door",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_apartment-steel-door_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_apartment-steel-door_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_apartment-steel-door.png"
+    },
+    {
+      "id": "steel-service-door",
+      "file": "building-window-door-kit_steel-service-door.fbx",
+      "triangles": 1176,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_steel-service-door",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_steel-service-door_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_steel-service-door_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_steel-service-door.png"
+    },
+    {
+      "id": "shop-glazed-double-door",
+      "file": "building-window-door-kit_shop-glazed-double-door.fbx",
+      "triangles": 1432,
+      "children": [
+        {
+          "name": "SHD_Glass",
+          "render_class": "transparent"
+        },
+        {
+          "name": "SHD_TransomGlass",
+          "render_class": "transparent"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_shop-glazed-double-door",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_shop-glazed-double-door_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_shop-glazed-double-door_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_building-window-door-kit_shop-glazed-double-door-none-transparent",
+          "route": "prop",
+          "render_class": "transparent",
+          "alpha_mode": "BLEND",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.16,
+              0.21,
+              0.23,
+              1.0
+            ],
+            "roughness": 0.08,
+            "metallic": 0.0,
+            "alpha": 0.4,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_shop-glazed-double-door.png"
+    },
+    {
+      "id": "roll-shutter-closed",
+      "file": "building-window-door-kit_roll-shutter-closed.fbx",
+      "triangles": 1584,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_roll-shutter-closed",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_roll-shutter-closed_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_roll-shutter-closed_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_roll-shutter-closed.png"
+    },
+    {
+      "id": "roll-shutter-open",
+      "file": "building-window-door-kit_roll-shutter-open.fbx",
+      "triangles": 596,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_roll-shutter-open",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_roll-shutter-open_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_roll-shutter-open_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_roll-shutter-open.png"
+    },
+    {
+      "id": "trim-sill-flashing-1690",
+      "file": "building-window-door-kit_trim-sill-flashing-1690.fbx",
+      "triangles": 64,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_trim-sill-flashing-1690",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-sill-flashing-1690_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-sill-flashing-1690_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_trim-sill-flashing-1690.png"
+    },
+    {
+      "id": "trim-window-hood-1690",
+      "file": "building-window-door-kit_trim-window-hood-1690.fbx",
+      "triangles": 124,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_trim-window-hood-1690",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-window-hood-1690_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-window-hood-1690_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_trim-window-hood-1690.png"
+    },
+    {
+      "id": "trim-precast-sill-lintel-1235",
+      "file": "building-window-door-kit_trim-precast-sill-lintel-1235.fbx",
+      "triangles": 88,
+      "children": [],
+      "materials": [
+        {
+          "name": "M_building-window-door-kit_trim-precast-sill-lintel-1235",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_BaseColor.png"
+            },
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_Normal.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_building-window-door-kit_trim-precast-sill-lintel-1235_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        }
+      ],
+      "preview": "Previews/building-window-door-kit_trim-precast-sill-lintel-1235.png"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "window-16511-trimmed",
+      "name": "Sliding window 1690 x 1170 with its aluminium sill flashing and window hood, all on the opening's centre line (origin at the sill centre on the wall face)",
+      "coordinates": "fbx",
+      "triangles": 1056,
+      "instances": [
+        {
+          "piece": "sliding-window-16511",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "trim-sill-flashing-1690",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "trim-window-hood-1690",
+          "position": [
+            0.0,
+            1.17,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        }
+      ],
+      "preview": "Previews/Assemblies/building-window-door-kit_window-16511-trimmed.png"
+    },
+    {
+      "id": "window-11915-precast",
+      "name": "Sliding window with transom 1235 x 1570 with its precast sill slab and lintel band pair (origin at the sill centre on the wall face)",
+      "coordinates": "fbx",
+      "triangles": 1188,
+      "instances": [
+        {
+          "piece": "sliding-window-transom-11915",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "trim-precast-sill-lintel-1235",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        }
+      ],
+      "preview": "Previews/Assemblies/building-window-door-kit_window-11915-precast.png"
+    },
+    {
+      "id": "window-07409-grille",
+      "name": "Small sliding window 780 x 970 with its window grille (origin at the sill centre on the wall face)",
+      "coordinates": "fbx",
+      "triangles": 1572,
+      "instances": [
+        {
+          "piece": "sliding-window-07409",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        },
+        {
+          "piece": "window-grille-0780",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0.0
+        }
+      ],
+      "preview": "Previews/Assemblies/building-window-door-kit_window-07409-grille.png"
+    }
+  ]
+}
