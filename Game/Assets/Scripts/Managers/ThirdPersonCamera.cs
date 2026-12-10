@@ -17,8 +17,10 @@ public class ThirdPersonCamera : MonoBehaviour
 
     [Header("Feel")]
     public float followSmoothTime = 0.06f;      // position smoothing
-    [Tooltip("0 = rigidly locked behind the player. 0.1-0.2 = soft turn")]
-    public float rotationSmoothTime = 0.1f;
+    [Tooltip("0 = rigidly locked behind the player. 0.1-0.3 = soft turn")]
+    public float rotationSmoothTime = 0.2f;
+    [Tooltip("Maximum degrees per second the camera may rotate. Lower = calmer camera. 0 = no limit")]
+    public float maxRotationSpeed = 90f;
 
     [Header("Walls")]
     [Tooltip("The camera is pulled closer when a wall or furniture is between it and the player")]
@@ -58,7 +60,8 @@ public class ThirdPersonCamera : MonoBehaviour
         if (cam == null) return;
 
         // The camera yaw follows the player's yaw: it always stays behind his back
-        yaw = Mathf.SmoothDampAngle(yaw, transform.eulerAngles.y, ref yawVelocity, rotationSmoothTime);
+        float maxYawSpeed = maxRotationSpeed > 0f ? maxRotationSpeed : Mathf.Infinity;
+        yaw = Mathf.SmoothDampAngle(yaw, transform.eulerAngles.y, ref yawVelocity, rotationSmoothTime, maxYawSpeed);
         smoothPivot = Vector3.SmoothDamp(smoothPivot, GetPivot(), ref pivotVelocity, followSmoothTime);
 
         UpdateCamera();

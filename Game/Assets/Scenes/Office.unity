@@ -5260,7 +5260,7 @@ MonoBehaviour:
   walkSpeed: 1.4
   runSpeed: 3.5
   crouchSpeed: 1
-  rotationSpeed: 10
+  rotationSpeed: 12
   acceleration: 10
   deceleration: 14
   gravity: -9.81
@@ -5315,14 +5315,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   cameraToControl: {fileID: 0}
-  distance: 4
+  distance: 3
   pivotHeight: 1.6
   shoulderOffset: 0
-  startPitch: 15
-  pitchLimits: {x: -10, y: 60}
-  lockCursor: 1
-  mouseSensitivity: 0.12
+  pitch: 1.5
   followSmoothTime: 0.06
+  rotationSmoothTime: 0.1
+  maxRotationSpeed: 90
   collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
