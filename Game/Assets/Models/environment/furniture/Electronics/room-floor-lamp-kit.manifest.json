@@ -1,0 +1,198 @@
+{
+  "schema_version": "2.5",
+  "kind": "kit",
+  "asset_id": "room-floor-lamp-kit",
+  "version": "v001",
+  "units": "meters",
+  "axis_forward": "-Z",
+  "axis_up": "Y",
+  "axis_conversion": "baked",
+  "coordinates": "blender_world_z_up",
+  "normal_map": "OpenGL (+Y)",
+  "orm_layout": "R=AO, G=Roughness, B=Metallic",
+  "texture_naming": "Textures/T_<model | library material>[-<set>]_<type>; <type> is the last _ token",
+  "textures": [
+    {
+      "file": "Textures/T_room-floor-lamp-kit_arm-lamp_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-floor-lamp-kit_arm-lamp_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-floor-lamp-kit_floor-stand-Emission-floor-stand_Normal.png",
+      "type": "Normal",
+      "colorspace": "Non-Color"
+    },
+    {
+      "file": "Textures/T_room-floor-lamp-kit_floor-stand_BaseColor.png",
+      "type": "BaseColor",
+      "colorspace": "sRGB"
+    },
+    {
+      "file": "Textures/T_room-floor-lamp-kit_floor-stand_ORM.png",
+      "type": "ORM",
+      "colorspace": "Non-Color"
+    }
+  ],
+  "preview": "Previews/room-floor-lamp-kit.png",
+  "pieces": [
+    {
+      "id": "floor-stand",
+      "file": "room-floor-lamp-kit_floor-stand.fbx",
+      "triangles": 844,
+      "children": [
+        {
+          "name": "FS_Shade",
+          "render_class": "emissive"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_room-floor-lamp-kit_floor-stand",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-floor-lamp-kit_floor-stand_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-floor-lamp-kit_floor-stand_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-floor-lamp-kit_floor-stand-Emission-floor-stand",
+          "route": "custom",
+          "render_class": "emissive",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "Normal",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-floor-lamp-kit_floor-stand-Emission-floor-stand_Normal.png"
+            }
+          ],
+          "factors": {
+            "base_color": [
+              0.9,
+              0.87,
+              0.8,
+              1.0
+            ],
+            "roughness": 0.8,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              0.85,
+              0.62,
+              1.0
+            ],
+            "emission_strength": 1.5
+          }
+        }
+      ],
+      "preview": "Previews/room-floor-lamp-kit_floor-stand.png"
+    },
+    {
+      "id": "arm-lamp",
+      "file": "room-floor-lamp-kit_arm-lamp.fbx",
+      "triangles": 876,
+      "children": [
+        {
+          "name": "AL_Diffuser",
+          "render_class": "emissive"
+        }
+      ],
+      "materials": [
+        {
+          "name": "M_room-floor-lamp-kit_arm-lamp",
+          "route": "prop",
+          "render_class": "opaque",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [
+            {
+              "type": "BaseColor",
+              "uv": 0,
+              "colorspace": "sRGB",
+              "wrap": "clamp",
+              "file": "Textures/T_room-floor-lamp-kit_arm-lamp_BaseColor.png"
+            },
+            {
+              "type": "ORM",
+              "uv": 0,
+              "colorspace": "Non-Color",
+              "wrap": "clamp",
+              "file": "Textures/T_room-floor-lamp-kit_arm-lamp_ORM.png"
+            }
+          ],
+          "factors": {
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emission_strength": 0.0
+          }
+        },
+        {
+          "name": "M_room-floor-lamp-kit_arm-lamp-Emission-arm-lamp",
+          "route": "custom",
+          "render_class": "emissive",
+          "alpha_mode": "OPAQUE",
+          "double_sided": true,
+          "textures": [],
+          "factors": {
+            "base_color": [
+              0.95,
+              0.93,
+              0.88,
+              1.0
+            ],
+            "roughness": 0.3,
+            "metallic": 0.0,
+            "alpha": 1.0,
+            "emission_color": [
+              1.0,
+              0.88,
+              0.7,
+              1.0
+            ],
+            "emission_strength": 3.0
+          }
+        }
+      ],
+      "preview": "Previews/room-floor-lamp-kit_arm-lamp.png"
+    }
+  ]
+}
