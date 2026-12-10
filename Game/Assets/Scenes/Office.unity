@@ -673,6 +673,11 @@ MonoBehaviour:
   scrollToZoom: 1
   zoomSensitivity: 0.1
   zoomLimits: {x: 0.5, y: 2}
+  sceneOffset: {x: 0, y: 0, z: 0}
+  sceneRotation: {x: 0, y: 0, z: 0, w: 0}
+  zoom: 1
+  velocity: {x: 0, y: 0, z: 0}
+  initialized: 0
 --- !u!1 &237275514
 GameObject:
   m_ObjectHideFlags: 0
@@ -6083,8 +6088,8 @@ GameObject:
   - component: {fileID: 1542348469}
   - component: {fileID: 1542348471}
   - component: {fileID: 1542348470}
-  - component: {fileID: 1542348472}
   - component: {fileID: 1542348473}
+  - component: {fileID: 1542348474}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6153,18 +6158,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.9, z: 0}
---- !u!114 &1542348472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1542348468}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbda80f0167d4934bb68b959320353c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InputDiagnostic
 --- !u!114 &1542348473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6189,6 +6182,21 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   collisionRadius: 0.2
+--- !u!114 &1542348474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542348468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44382dffb5fdd794c827a0329beb863b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStealth
+  standingHeight: 1.1
+  crouchingHeight: 0.6
+  runSpeedThreshold: 2.6
 --- !u!1001 &1581101158
 PrefabInstance:
   m_ObjectHideFlags: 0
