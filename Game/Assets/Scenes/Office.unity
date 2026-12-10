@@ -5913,6 +5913,13 @@ MonoBehaviour:
   - {fileID: 860707039}
   - {fileID: 212689395}
   waitTime: 4
+  lookAroundAngle: 50
+  patrolSpeed: 1.3
+  investigateSpeed: 3
+  chaseSpeed: 3
+  suspiciousDuration: 3
+  searchDuration: 5
+  enableKeyboardTests: 1
 --- !u!1001 &1681645695
 PrefabInstance:
   m_ObjectHideFlags: 0
