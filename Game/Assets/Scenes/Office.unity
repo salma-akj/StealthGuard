@@ -589,7 +589,6 @@ GameObject:
   - component: {fileID: 216504416}
   - component: {fileID: 216504415}
   - component: {fileID: 216504414}
-  - component: {fileID: 216504417}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -671,18 +670,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &216504417
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 216504413}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 965d4d0ffeef25948b8f0196b195507b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
 --- !u!1 &237275514
 GameObject:
   m_ObjectHideFlags: 0
@@ -6242,10 +6229,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88e8b37852bd456459e3b6f8109d10ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpyMovement
-  walkSpeed: 1.4
+  walkSpeed: 1.6
   runSpeed: 3.5
-  crouchSpeed: 1
-  rotationSpeed: 12
+  crouchSpeed: 0.8
+  rotationSpeed: 10
   acceleration: 10
   deceleration: 14
   gravity: -9.81
@@ -6288,13 +6275,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   cameraToControl: {fileID: 0}
-  startInThirdPerson: 1
-  firstPersonHeight: 1.6
-  firstPersonForwardOffset: 0.05
-  mouseSensitivity: 0.1
-  minLookAngle: -65
-  maxLookAngle: 65
-  firstPersonSmoothTime: 0.08
+  startMode: 0
+  toggleKey: 36
+  blendTime: 0.3
   distance: 3
   pivotHeight: 1.6
   shoulderOffset: 0
@@ -6302,6 +6285,13 @@ MonoBehaviour:
   followSmoothTime: 1
   rotationSmoothTime: 0.5
   maxRotationSpeed: 90
+  eyeHeight: 1.6
+  crouchEyeHeight: 1
+  eyeForwardOffset: 0.15
+  firstPersonFov: 75
+  mouseSensitivity: 0.1
+  pitchLimits: {x: -80, y: 80}
+  hideModelInFirstPerson: 1
   collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295

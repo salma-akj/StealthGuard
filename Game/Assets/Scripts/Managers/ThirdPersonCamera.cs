@@ -1,298 +1,128 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
-// Attach this script to the PLAYER (the parent object with SpyMovement).
-// Press V to switch between first-person and third-person views.
-
+// Put this script on the PLAYER (the parent object that has SpyMovement), NOT on the camera.
+//   V = switch between THIRD PERSON (locked behind his back) and FIRST PERSON (mouse look).
+// First person: the mouse turns the Spy and looks up/down. Esc = release the mouse, click = capture it again.
 public class ThirdPersonCamera : MonoBehaviour
 {
+    public enum ViewMode { ThirdPerson, FirstPerson }
+
     [Header("Camera")]
-    [Tooltip("Leave empty to use the camera tagged MainCamera.")]
+    [Tooltip("Optional. Leave empty to use the camera tagged MainCamera")]
     public Camera cameraToControl;
 
-    [Header("Camera Mode")]
-    public bool startInThirdPerson = true;
+    [Header("View")]
+    public ViewMode startMode = ViewMode.ThirdPerson;
+    public Key toggleKey = Key.V;
+    [Tooltip("Seconds for the smooth transition between the two views")]
+    public float blendTime = 0.3f;
 
-    [Header("First Person Position")]
-    public float firstPersonHeight = 1.6f;
-    public float firstPersonForwardOffset = 0.05f;
-
-    [Header("First Person Mouse Look")]
-    [Tooltip("Lower value = slower camera rotation.")]
-    [Range(0.01f, 0.2f)]
-    public float mouseSensitivity = 0.06f;
-
-    [Tooltip("Limits how far up and down the camera can look.")]
-    public float minLookAngle = -75f;
-    public float maxLookAngle = 75f;
-
-    [Tooltip("Small amount of smoothing. Use 0 for instant mouse response.")]
-    [Range(0f, 0.15f)]
-    public float firstPersonSmoothTime = 0.04f;
-
-    [Header("Third Person Framing")]
+    [Header("Third person")]
     public float distance = 4f;
     public float pivotHeight = 1.6f;
     public float shoulderOffset = 0f;
-
-    [Range(-10f, 60f)]
-    public float pitch = 15f;
-
-    [Header("Third Person Feel")]
+    [Range(-10f, 60f)] public float pitch = 15f;
     public float followSmoothTime = 0.06f;
-    public float rotationSmoothTime = 0.2f;
-    public float maxRotationSpeed = 90f;
+    [Tooltip("0 = rigidly locked behind the player. 0.1-0.3 = soft turn")]
+    public float rotationSmoothTime = 0.6f;
+    [Tooltip("Maximum degrees per second the camera may rotate. 0 = no limit")]
+    public float maxRotationSpeed = 50f;
 
-    [Header("Camera Collision")]
+    [Header("First person")]
+    public float eyeHeight = 1.6f;
+    public float crouchEyeHeight = 1.0f;
+    public float eyeForwardOffset = 0.15f;
+    public float firstPersonFov = 75f;
+    public float mouseSensitivity = 0.12f;
+    public Vector2 pitchLimits = new Vector2(-80f, 80f);
+    [Tooltip("The Spy's body is invisible in first person (its shadow stays)")]
+    public bool hideModelInFirstPerson = true;
+
+    [Header("Walls (third person)")]
     public LayerMask collisionMask = ~0;
     public float collisionRadius = 0.2f;
 
+    public ViewMode CurrentMode => mode;
+
     private Camera cam;
-
-    // Third-person camera variables.
-    private float yaw;
-    private float yawVelocity;
-    private Vector3 smoothPivot;
-    private Vector3 pivotVelocity;
-
-    // First-person camera variables.
-    private bool isFirstPerson;
-
-    private float targetFirstPersonYaw;
-    private float targetFirstPersonPitch;
-
-    private float currentFirstPersonYaw;
-    private float currentFirstPersonPitch;
-
-    private float firstPersonYawVelocity;
-    private float firstPersonPitchVelocity;
+    private PlayerStealth stealth;
+    private Renderer[] renderers;
+    private ViewMode mode;
+    private float blend;              // 0 = third person, 1 = first person
+    private float yaw, yawVelocity;
+    private Vector3 smoothPivot, pivotVelocity;
+    private float fpPitch;
+    private float currentEyeHeight, eyeVelocity;
+    private float thirdFov, thirdNear;
+    private bool modelHidden;
 
     void Start()
     {
-        cam = cameraToControl != null
-            ? cameraToControl
-            : Camera.main;
+        cam = cameraToControl != null ? cameraToControl : Camera.main;
 
         if (cam == null)
         {
-            Debug.LogError(
-                "ThirdPersonCamera: No camera found. " +
-                "Assign a camera or use the MainCamera tag."
-            );
-
+            Debug.LogError("ThirdPersonCamera: no camera found. Give your camera the 'MainCamera' tag.");
             enabled = false;
             return;
         }
 
         CheckForConflicts();
 
-        isFirstPerson = !startInThirdPerson;
+        stealth = GetComponent<PlayerStealth>();
+        renderers = GetComponentsInChildren<Renderer>(true);
+        thirdFov = cam.fieldOfView;
+        thirdNear = cam.nearClipPlane;
 
+        mode = startMode;
+        blend = mode == ViewMode.FirstPerson ? 1f : 0f;
         yaw = transform.eulerAngles.y;
         smoothPivot = GetPivot();
+        currentEyeHeight = eyeHeight;
+        ApplyCursor();
 
-        // Initialize first-person rotation.
-        targetFirstPersonYaw = transform.eulerAngles.y;
-        currentFirstPersonYaw = targetFirstPersonYaw;
+        Debug.Log("ThirdPersonCamera: controlling camera '" + cam.name + "' and following '" + name +
+                  "' (press " + toggleKey + " to switch view)");
 
-        targetFirstPersonPitch = 0f;
-        currentFirstPersonPitch = 0f;
-
-        // Lock cursor only in first-person mode.
-        SetCursorState();
-
-        if (isFirstPerson)
-        {
-            UpdateFirstPersonCamera();
-        }
-        else
-        {
-            UpdateCamera();
-        }
-
-        Debug.Log(
-            "ThirdPersonCamera: controlling camera '" +
-            cam.name + "' and following '" + name + "'"
-        );
-    }
-
-    void Update()
-    {
-        Keyboard keyboard = Keyboard.current;
-
-        if (keyboard == null)
-            return;
-
-        // Press V to switch camera mode.
-        if (keyboard.vKey.wasPressedThisFrame)
-        {
-            SwitchCameraMode();
-        }
-
-        // Read mouse movement only in first-person mode.
-        if (isFirstPerson)
-        {
-            ReadMouseInput();
-        }
+        UpdateCamera();
     }
 
     void LateUpdate()
     {
-        if (cam == null)
-            return;
-
-        if (isFirstPerson)
-        {
-            UpdateFirstPersonCamera();
-        }
-        else
-        {
-            UpdateThirdPersonCamera();
-        }
-    }
-
-    private void SwitchCameraMode()
-    {
-        isFirstPerson = !isFirstPerson;
-
-        if (isFirstPerson)
-        {
-            // Start looking in the direction the player faces.
-            targetFirstPersonYaw = transform.eulerAngles.y;
-            currentFirstPersonYaw = targetFirstPersonYaw;
-
-            targetFirstPersonPitch = 0f;
-            currentFirstPersonPitch = 0f;
-
-            firstPersonYawVelocity = 0f;
-            firstPersonPitchVelocity = 0f;
-
-            Debug.Log("Camera switched to FIRST PERSON");
-        }
-        else
-        {
-            // Reset third-person camera behind the player.
-            yaw = transform.eulerAngles.y;
-            yawVelocity = 0f;
-
-            smoothPivot = GetPivot();
-            pivotVelocity = Vector3.zero;
-
-            Debug.Log("Camera switched to THIRD PERSON");
-        }
-
-        SetCursorState();
-    }
-
-    private void SetCursorState()
-    {
-        if (isFirstPerson)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-    }
-
-    private void ReadMouseInput()
-    {
-        Mouse mouse = Mouse.current;
-
-        if (mouse == null)
-            return;
-
-        Vector2 mouseDelta = mouse.delta.ReadValue();
-
-        // Horizontal mouse movement: look left and right.
-        targetFirstPersonYaw +=
-            mouseDelta.x * mouseSensitivity;
-
-        // Vertical mouse movement: look up and down.
-        targetFirstPersonPitch -=
-            mouseDelta.y * mouseSensitivity;
-
-        // Prevent the camera from flipping upside down.
-        targetFirstPersonPitch = Mathf.Clamp(
-            targetFirstPersonPitch,
-            minLookAngle,
-            maxLookAngle
-        );
-    }
-
-    private void UpdateFirstPersonCamera()
-    {
-        // Apply light smoothing to horizontal and vertical rotation.
-        if (firstPersonSmoothTime > 0f)
-        {
-            currentFirstPersonYaw = Mathf.SmoothDampAngle(
-                currentFirstPersonYaw,
-                targetFirstPersonYaw,
-                ref firstPersonYawVelocity,
-                firstPersonSmoothTime
-            );
-
-            currentFirstPersonPitch = Mathf.SmoothDampAngle(
-                currentFirstPersonPitch,
-                targetFirstPersonPitch,
-                ref firstPersonPitchVelocity,
-                firstPersonSmoothTime
-            );
-        }
-        else
-        {
-            // Instant response when smoothing is disabled.
-            currentFirstPersonYaw = targetFirstPersonYaw;
-            currentFirstPersonPitch = targetFirstPersonPitch;
-        }
-
-        // Position the camera at the player's head.
-        Vector3 cameraPosition =
-            transform.position +
-            Vector3.up * firstPersonHeight +
-            transform.forward * firstPersonForwardOffset;
-
-        // Rotate the camera without rotating the player.
-        Quaternion cameraRotation = Quaternion.Euler(
-            currentFirstPersonPitch,
-            currentFirstPersonYaw,
-            0f
-        );
-
-        cam.transform.SetPositionAndRotation(
-            cameraPosition,
-            cameraRotation
-        );
-    }
-
-    private void UpdateThirdPersonCamera()
-    {
-        float maxYawSpeed = maxRotationSpeed > 0f
-            ? maxRotationSpeed
-            : Mathf.Infinity;
-
-        // Smoothly follow the player's horizontal rotation.
-        yaw = Mathf.SmoothDampAngle(
-            yaw,
-            transform.eulerAngles.y,
-            ref yawVelocity,
-            rotationSmoothTime,
-            maxYawSpeed
-        );
-
-        // Smoothly follow the player's position.
-        smoothPivot = Vector3.SmoothDamp(
-            smoothPivot,
-            GetPivot(),
-            ref pivotVelocity,
-            followSmoothTime
-        );
-
+        if (cam == null) return;
         UpdateCamera();
+    }
+
+    // ------------------------------------------------------------------ Update
+
+    private void UpdateCamera()
+    {
+        HandleToggle();
+        HandleFirstPersonMouse();
+
+        blend = Mathf.MoveTowards(blend, mode == ViewMode.FirstPerson ? 1f : 0f,
+                                  Time.deltaTime / Mathf.Max(0.01f, blendTime));
+        float t = Mathf.SmoothStep(0f, 1f, blend);
+
+        // The third-person rig keeps following even in first person, so switching back is smooth
+        float maxYawSpeed = maxRotationSpeed > 0f ? maxRotationSpeed : Mathf.Infinity;
+        yaw = Mathf.SmoothDampAngle(yaw, transform.eulerAngles.y, ref yawVelocity, rotationSmoothTime, maxYawSpeed);
+        smoothPivot = Vector3.SmoothDamp(smoothPivot, GetPivot(), ref pivotVelocity, followSmoothTime);
+
+        float targetEye = (stealth != null && stealth.IsCrouching) ? crouchEyeHeight : eyeHeight;
+        currentEyeHeight = Mathf.SmoothDamp(currentEyeHeight, targetEye, ref eyeVelocity, 0.1f);
+
+        ComputeThirdPerson(out Vector3 thirdPosition, out Quaternion thirdRotation);
+        ComputeFirstPerson(out Vector3 firstPosition, out Quaternion firstRotation);
+
+        cam.transform.SetPositionAndRotation(Vector3.Lerp(thirdPosition, firstPosition, t),
+                                             Quaternion.Slerp(thirdRotation, firstRotation, t));
+        cam.fieldOfView = Mathf.Lerp(thirdFov, firstPersonFov, t);
+        cam.nearClipPlane = t > 0.5f ? 0.05f : thirdNear;
+
+        SetModelHidden(hideModelInFirstPerson && t >= 0.98f);
     }
 
     private Vector3 GetPivot()
@@ -300,89 +130,124 @@ public class ThirdPersonCamera : MonoBehaviour
         return transform.position + Vector3.up * pivotHeight;
     }
 
-    private void UpdateCamera()
+    private void ComputeThirdPerson(out Vector3 position, out Quaternion rotation)
     {
-        Quaternion rotation = Quaternion.Euler(
-            pitch,
-            yaw,
-            0f
-        );
+        rotation = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 desired = smoothPivot + rotation * new Vector3(shoulderOffset, 0f, -distance);
 
-        Vector3 desired = smoothPivot +
-            rotation * new Vector3(
-                shoulderOffset,
-                0f,
-                -distance
-            );
-
-        // Prevent the camera from passing through walls.
+        // Keep the camera in front of walls / furniture
         Vector3 direction = desired - smoothPivot;
         float length = direction.magnitude;
-
         if (length > 0.01f)
         {
             direction /= length;
-
-            if (Physics.SphereCast(
-                smoothPivot,
-                collisionRadius,
-                direction,
-                out RaycastHit hit,
-                length,
-                collisionMask,
-                QueryTriggerInteraction.Ignore
-            ) && !hit.transform.IsChildOf(transform))
+            if (Physics.SphereCast(smoothPivot, collisionRadius, direction, out RaycastHit hit, length,
+                                   collisionMask, QueryTriggerInteraction.Ignore)
+                && !hit.transform.IsChildOf(transform))
             {
-                desired = smoothPivot +
-                    direction * Mathf.Max(0.5f, hit.distance);
+                desired = smoothPivot + direction * Mathf.Max(0.5f, hit.distance);
             }
         }
 
-        cam.transform.SetPositionAndRotation(
-            desired,
-            rotation
-        );
+        position = desired;
     }
+
+    private void ComputeFirstPerson(out Vector3 position, out Quaternion rotation)
+    {
+        position = transform.position + Vector3.up * currentEyeHeight + transform.forward * eyeForwardOffset;
+        rotation = Quaternion.Euler(fpPitch, transform.eulerAngles.y, 0f);
+    }
+
+    // ------------------------------------------------------------------ Input
+
+    private void HandleToggle()
+    {
+        Keyboard kb = Keyboard.current;
+        if (kb != null && kb[toggleKey].wasPressedThisFrame)
+            SetMode(mode == ViewMode.FirstPerson ? ViewMode.ThirdPerson : ViewMode.FirstPerson);
+    }
+
+    public void SetMode(ViewMode newMode)
+    {
+        mode = newMode;
+        ApplyCursor();
+        Debug.Log("Camera view: " + mode);
+    }
+
+    private void HandleFirstPersonMouse()
+    {
+        if (mode != ViewMode.FirstPerson) return;
+
+        Keyboard kb = Keyboard.current;
+        Mouse mouse = Mouse.current;
+
+        if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            LockCursor(false);
+
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+            LockCursor(true);
+
+        if (mouse == null || Cursor.lockState != CursorLockMode.Locked) return;
+
+        Vector2 delta = mouse.delta.ReadValue();
+        transform.Rotate(0f, delta.x * mouseSensitivity, 0f);                       // the mouse turns the Spy
+        fpPitch = Mathf.Clamp(fpPitch - delta.y * mouseSensitivity, pitchLimits.x, pitchLimits.y);
+    }
+
+    private void ApplyCursor()
+    {
+        LockCursor(mode == ViewMode.FirstPerson);
+    }
+
+    private void LockCursor(bool locked)
+    {
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
+    }
+
+    // ------------------------------------------------------------------ Model visibility
+
+    // Hidden = invisible body but the shadow stays (so you still see your shadow in first person)
+    private void SetModelHidden(bool hidden)
+    {
+        if (hidden == modelHidden) return;
+        modelHidden = hidden;
+
+        ShadowCastingMode shadowMode = hidden ? ShadowCastingMode.ShadowsOnly : ShadowCastingMode.On;
+        foreach (Renderer r in renderers)
+        {
+            if (r != null) r.shadowCastingMode = shadowMode;
+        }
+    }
+
+    // ------------------------------------------------------------------ Diagnostics
 
     private void CheckForConflicts()
     {
-        Behaviour oldCamera =
-            cam.GetComponent("TopDownCamera") as Behaviour;
+        Camera[] all = Camera.allCameras;
+        if (all.Length > 1)
+        {
+            string names = "";
+            foreach (Camera c in all) names += "'" + c.name + "' (depth " + c.depth + ")  ";
+            Debug.LogWarning("ThirdPersonCamera: several cameras are enabled: " + names +
+                             "The one with the highest depth is displayed. Disable the others.");
+        }
 
+        Behaviour oldCamera = cam.GetComponent("TopDownCamera") as Behaviour;
         if (oldCamera != null && oldCamera.enabled)
         {
-            Debug.LogWarning(
-                "ThirdPersonCamera: Disabling TopDownCamera."
-            );
-
+            Debug.LogWarning("ThirdPersonCamera: TopDownCamera was also on the camera. It is disabled now.");
             oldCamera.enabled = false;
         }
 
         if (cam.GetComponent("CinemachineBrain") != null)
-        {
-            Debug.LogWarning(
-                "ThirdPersonCamera: CinemachineBrain may override camera position."
-            );
-        }
+            Debug.LogWarning("ThirdPersonCamera: a CinemachineBrain is on the camera and overrides its position.");
 
         if (cam.GetComponent<Animator>() != null)
-        {
-            Debug.LogWarning(
-                "ThirdPersonCamera: An Animator is attached to the camera."
-            );
-        }
+            Debug.LogWarning("ThirdPersonCamera: an Animator is on the camera and can override its position.");
 
         if (cam.transform.parent != null)
-        {
-            Debug.LogWarning(
-                "ThirdPersonCamera: Move the camera to the root of the Hierarchy."
-            );
-        }
-    }
-
-    private void OnDisable()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+            Debug.LogWarning("ThirdPersonCamera: the camera is a child of '" + cam.transform.parent.name +
+                             "'. Move it to the root of the Hierarchy.");
     }
 }
