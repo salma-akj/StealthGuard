@@ -1586,6 +1586,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 407791252}
+  - component: {fileID: 407791253}
   m_Layer: 0
   m_Name: ExitDoor
   m_TagString: Untagged
@@ -1609,6 +1610,19 @@ Transform:
   - {fileID: 1581101159}
   m_Father: {fileID: 1733207519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &407791253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407791251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f729659436f0f54a926edceb45e2125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitTrigger
+  exitRadius: 1.8
 --- !u!1 &430909690
 GameObject:
   m_ObjectHideFlags: 0
@@ -5144,6 +5158,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1307658661}
   - component: {fileID: 1307658662}
+  - component: {fileID: 1307658663}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5178,6 +5193,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ef39569ef1ed7d4fb7be240478ccdda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &1307658663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307658660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be92dce7a0c9f94a864610bf382da61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameHUD
 --- !u!1001 &1323014409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6273,6 +6300,7 @@ GameObject:
   - component: {fileID: 1542348474}
   - component: {fileID: 1542348475}
   - component: {fileID: 1542348476}
+  - component: {fileID: 1542348477}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6429,6 +6457,25 @@ MonoBehaviour:
   walkVolume: 0.5
   runVolume: 0.9
   pitchRange: {x: 0.9, y: 1.1}
+--- !u!114 &1542348477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542348468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fe0acdd778b86842b9b5256de2f570e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerThrow
+  bottlePrefab: {fileID: 0}
+  bottleCount: 3
+  throwKey: 21
+  cooldown: 0.5
+  throwForce: 9
+  upwardBias: 0.5
+  noiseRadius: 10
 --- !u!1001 &1581101158
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6935,6 +6982,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1672414598}
+  - component: {fileID: 1672414599}
   m_Layer: 0
   m_Name: MissionFile
   m_TagString: Untagged
@@ -6959,6 +7007,24 @@ Transform:
   - {fileID: 1988357210}
   m_Father: {fileID: 1733207519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1672414599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1672414597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc483f36cd42f45449c3a35b88402d5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectivePickup
+  interactDistance: 1.8
+  interactKey: 19
+  prompt: Press E to take the secret file
+  spinSpeed: 45
+  bobHeight: 0.03
+  bobSpeed: 2
 --- !u!1 &1674800835
 GameObject:
   m_ObjectHideFlags: 0
