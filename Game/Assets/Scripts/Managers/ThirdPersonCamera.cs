@@ -35,7 +35,7 @@ public class ThirdPersonCamera : MonoBehaviour
     public float crouchEyeHeight = 1.0f;
     public float eyeForwardOffset = 0.15f;
     public float firstPersonFov = 75f;
-    public float mouseSensitivity = 0.12f;
+    public float mouseSensitivity = 0.10f;
     public Vector2 pitchLimits = new Vector2(-80f, 80f);
     [Tooltip("The Spy's body is invisible in first person (its shadow stays)")]
     public bool hideModelInFirstPerson = true;
