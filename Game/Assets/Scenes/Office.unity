@@ -7026,8 +7026,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisionSensor
   target: {fileID: 0}
-  viewDistance: 10
-  viewAngle: 50
+  viewDistance: 6
+  viewAngle: 45
   eyes: {fileID: 0}
   obstacleMask:
     serializedVersion: 2
