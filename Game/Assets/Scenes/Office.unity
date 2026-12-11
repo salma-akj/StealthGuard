@@ -2022,6 +2022,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7631b7dfc1b4f174bbe01c0940f617ac, type: 3}
   m_PrefabInstance: {fileID: 537204471}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &544189659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 544189660}
+  - component: {fileID: 544189661}
+  m_Layer: 0
+  m_Name: AlertManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &544189660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544189659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1050548172}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &544189661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544189659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 697662c8f36c46c48ac779d954d47d55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlertManager
+  cooldown: 1
 --- !u!1001 &598233196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3978,6 +4023,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a664e6e6ea728e545acba5a1df6286f7, type: 3}
   m_PrefabInstance: {fileID: 1024104272}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1050548171
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1050548172}
+  m_Layer: 0
+  m_Name: Managers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1050548172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050548171}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -9.0263, y: 0.74863, z: 6.37844}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 544189660}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1052790241
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6726,6 +6803,8 @@ GameObject:
   - component: {fileID: 1674800836}
   - component: {fileID: 1674800840}
   - component: {fileID: 1674800841}
+  - component: {fileID: 1674800842}
+  - component: {fileID: 1674800843}
   m_Layer: 0
   m_Name: Guard_01
   m_TagString: Untagged
@@ -6877,6 +6956,43 @@ MonoBehaviour:
   suspiciousDuration: 3
   searchDuration: 5
   enableKeyboardTests: 1
+--- !u!114 &1674800842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674800835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fca2917a3f66ce44a6937d367557e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VisionSensor
+  target: {fileID: 0}
+  viewDistance: 10
+  viewAngle: 50
+  eyes: {fileID: 0}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  detectionTime: 0.4
+  forgetTime: 1.5
+  rangeMargin: 1.5
+  angleMargin: 10
+  drawGizmos: 1
+--- !u!114 &1674800843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674800835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 482e1f675e0ff2b4c82359c801ff66d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HearingSensor
+  hearingMultiplier: 1
 --- !u!1001 &1681645695
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8969,3 +9085,4 @@ SceneRoots:
   - {fileID: 2108161684}
   - {fileID: 619300022}
   - {fileID: 944173187}
+  - {fileID: 1050548172}
