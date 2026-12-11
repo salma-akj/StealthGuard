@@ -183,6 +183,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: room-houseplant-kit_monstera
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8fd56db8e98280a4c8814581cd8658d3, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -377,13 +381,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -213535057461558370, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-three
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783284950152371866, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8007589517708506565, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -992,7 +1012,7 @@ GameObject:
   m_Component:
   - component: {fileID: 278148688}
   - component: {fileID: 278148689}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Partition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1740,7 +1760,7 @@ GameObject:
   - component: {fileID: 472099473}
   - component: {fileID: 472099472}
   - component: {fileID: 472099471}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Partition_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1888,9 +1908,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6075476766568530316, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 82804547557761060, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-four (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2323456025602622330, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435957207425825888, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2209,6 +2249,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 43f11d421a5db6b448432c5daa52ad64, type: 3}
       propertyPath: m_Name
       value: office-low-partition-kit_connector-post
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 43f11d421a5db6b448432c5daa52ad64, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2618,109 +2662,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2da34c69364eedf40b8307af5aa985bf, type: 3}
   m_PrefabInstance: {fileID: 708814267}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &719006179
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1643562025}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.2999997
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.2999997
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -3.9
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -12.4
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      propertyPath: m_Name
-      value: office-filing-cabinet-kit_lateral-three
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 719006182}
-  m_SourcePrefab: {fileID: 100100000, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
---- !u!4 &719006180 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-  m_PrefabInstance: {fileID: 719006179}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &719006181 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
-  m_PrefabInstance: {fileID: 719006179}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &719006182
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 719006181}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.9000002, y: 1.11, z: 0.4500001}
-  m_Center: {x: 0.0000007301569, y: 0.55499995, z: 0.00000047683716}
 --- !u!1 &740317103
 GameObject:
   m_ObjectHideFlags: 0
@@ -2733,7 +2674,7 @@ GameObject:
   - component: {fileID: 740317106}
   - component: {fileID: 740317105}
   - component: {fileID: 740317104}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Storage_Cabinet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2760,7 +2701,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.5}
-  m_Center: {x: 0, y: 0, z: -0.3}
+  m_Center: {x: 0, y: 0, z: -0.34}
 --- !u!23 &740317105
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3448,6 +3389,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 278148688}
     m_Modifications:
+    - target: {fileID: -8860334082216902372, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2999997
@@ -3500,9 +3445,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4894145103888834067, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_lateral-three
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686830536387588707, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3815,6 +3772,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 740317107}
     m_Modifications:
+    - target: {fileID: -8860334082216902372, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3855,9 +3816,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4894145103888834067, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_lateral-three
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686830536387588707, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4658,7 +4631,7 @@ GameObject:
   - component: {fileID: 1147975433}
   - component: {fileID: 1147975432}
   - component: {fileID: 1147975431}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cabinet_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4684,7 +4657,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.6, y: 1, z: 1}
+  m_Size: {x: 1.5, y: 1, z: 1.1}
   m_Center: {x: -0.2, y: 0, z: 0}
 --- !u!23 &1147975432
 MeshRenderer:
@@ -5695,9 +5668,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6075476766568530316, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 82804547557761060, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-four (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2323456025602622330, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435957207425825888, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5830,7 +5823,7 @@ GameObject:
   - component: {fileID: 1468073842}
   - component: {fileID: 1468073841}
   - component: {fileID: 1468073840}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6131,9 +6124,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6075476766568530316, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 82804547557761060, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-four
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2323456025602622330, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435957207425825888, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6405,6 +6418,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1881170532}
     m_Modifications:
+    - target: {fileID: -8860334082216902372, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6445,9 +6462,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4894145103888834067, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_lateral-three
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686830536387588707, guid: bef10a73197b9044e8f4d150d777b605, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6533,7 +6562,7 @@ GameObject:
   - component: {fileID: 1643304695}
   - component: {fileID: 1643304694}
   - component: {fileID: 1643304693}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_South
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6663,7 +6692,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 719006180}
   - {fileID: 782624463}
   m_Father: {fileID: 619300022}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
@@ -6686,8 +6714,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 3, z: 4}
-  m_Center: {x: 0, y: 1.4, z: 0}
+  m_Size: {x: 0.15, y: 2.5, z: 2}
+  m_Center: {x: 1, y: 1.3, z: 1.7}
 --- !u!1 &1649715739
 GameObject:
   m_ObjectHideFlags: 0
@@ -6700,7 +6728,7 @@ GameObject:
   - component: {fileID: 1649715742}
   - component: {fileID: 1649715741}
   - component: {fileID: 1649715740}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Partition_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7669,7 +7697,7 @@ GameObject:
   - component: {fileID: 1823499252}
   - component: {fileID: 1823499251}
   - component: {fileID: 1823499250}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8034,7 +8062,7 @@ GameObject:
   - component: {fileID: 1881170535}
   - component: {fileID: 1881170534}
   - component: {fileID: 1881170533}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Storage_Cabinet2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8077,7 +8105,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 0.5}
-  m_Center: {x: 0, y: 0, z: -0.3}
+  m_Center: {x: 0, y: 0, z: -0.36}
 --- !u!23 &1881170534
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8261,6 +8289,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: office-low-partition-kit_acrylic-panel
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5592115162528888047, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8379,7 +8415,7 @@ GameObject:
   - component: {fileID: 1972455023}
   - component: {fileID: 1972455022}
   - component: {fileID: 1972455021}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8645,7 +8681,7 @@ GameObject:
   - component: {fileID: 1989689066}
   - component: {fileID: 1989689065}
   - component: {fileID: 1989689064}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cabinet_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8891,6 +8927,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: office-low-partition-kit_fabric-panel
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5f997548ac68aff44adb2845fc925d56, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8949,9 +8989,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6075476766568530316, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 82804547557761060, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-four
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2323456025602622330, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435957207425825888, guid: 0ef83058a952f6b4a9c3cc5a10e18cef, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9011,9 +9071,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -213535057461558370, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
       propertyPath: m_Name
       value: office-filing-cabinet-kit_vertical-three
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783284950152371866, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8007589517708506565, guid: f0eeb65baa84bda448bd0ebf6a4a76ac, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
