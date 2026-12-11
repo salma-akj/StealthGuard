@@ -4178,6 +4178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1066192674}
   - component: {fileID: 1066192675}
+  - component: {fileID: 1066192676}
   m_Layer: 0
   m_Name: FloorLamp_Light
   m_TagString: Untagged
@@ -4265,6 +4266,27 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1066192676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066192673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9e8c98cbc8d4ef478109eec6a96b0fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LampFlicker
+  targetLight: {fileID: 0}
+  bulbRenderer: {fileID: 0}
+  emissionColor: {r: 1, g: 0.85, b: 0.55, a: 1}
+  shimmerAmount: 0.12
+  shimmerSpeed: 5
+  timeBetweenGlitches: {x: 3, y: 9}
+  glitchDuration: {x: 0.2, y: 0.6}
+  glitchDepth: 0.85
+  glitchSpeed: 30
 --- !u!1001 &1090590681
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4341,6 +4363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1125085771}
   - component: {fileID: 1125085772}
+  - component: {fileID: 1125085773}
   m_Layer: 0
   m_Name: FloorLamp_Light
   m_TagString: Untagged
@@ -4428,6 +4451,27 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1125085773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1125085770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9e8c98cbc8d4ef478109eec6a96b0fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  targetLight: {fileID: 0}
+  bulbRenderer: {fileID: 0}
+  emissionColor: {r: 1, g: 0.85, b: 0.55, a: 1}
+  shimmerAmount: 0.12
+  shimmerSpeed: 5
+  timeBetweenGlitches: {x: 3, y: 9}
+  glitchDuration: {x: 0.2, y: 0.6}
+  glitchDepth: 0.85
+  glitchSpeed: 30
 --- !u!1001 &1137931462
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5447,6 +5491,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1387708895}
   - component: {fileID: 1387708896}
+  - component: {fileID: 1387708897}
   m_Layer: 0
   m_Name: FloorLamp_Light
   m_TagString: Untagged
@@ -5534,6 +5579,27 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &1387708897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1387708894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9e8c98cbc8d4ef478109eec6a96b0fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LampFlicker
+  targetLight: {fileID: 0}
+  bulbRenderer: {fileID: 0}
+  emissionColor: {r: 1, g: 0.85, b: 0.55, a: 1}
+  shimmerAmount: 0.12
+  shimmerSpeed: 5
+  timeBetweenGlitches: {x: 3, y: 9}
+  glitchDuration: {x: 0.2, y: 0.6}
+  glitchDepth: 0.85
+  glitchSpeed: 30
 --- !u!1001 &1394352690
 PrefabInstance:
   m_ObjectHideFlags: 0
