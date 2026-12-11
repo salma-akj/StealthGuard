@@ -192,6 +192,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8fd56db8e98280a4c8814581cd8658d3, type: 3}
+--- !u!1 &56071765 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8de887c34553f9b44ae3e5450ca739c6, type: 3}
+  m_PrefabInstance: {fileID: 1988357209}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &59986463 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4937006577982479165, guid: c8eebb7cfd01bec42adf0fc9cd720559, type: 3}
@@ -7014,7 +7019,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1672414597}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc483f36cd42f45449c3a35b88402d5e, type: 3}
   m_Name: 
@@ -8826,13 +8831,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 8de887c34553f9b44ae3e5450ca739c6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1988357213}
   m_SourcePrefab: {fileID: 100100000, guid: 8de887c34553f9b44ae3e5450ca739c6, type: 3}
 --- !u!4 &1988357210 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8de887c34553f9b44ae3e5450ca739c6, type: 3}
   m_PrefabInstance: {fileID: 1988357209}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1988357213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56071765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc483f36cd42f45449c3a35b88402d5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectivePickup
+  interactDistance: 1.8
+  interactKey: 19
+  prompt: Press E to take the secret file
+  spinSpeed: 45
+  bobHeight: 0.03
+  bobSpeed: 2
 --- !u!1 &1989689062
 GameObject:
   m_ObjectHideFlags: 0
