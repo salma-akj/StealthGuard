@@ -663,21 +663,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 965d4d0ffeef25948b8f0196b195507b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
-  target: {fileID: 1542348469}
-  keepSceneAngle: 0
-  height: 4
-  distance: 5
-  yaw: 0
-  targetOffset: {x: 0, y: 0, z: 2}
-  smoothTime: 0.15
-  scrollToZoom: 1
-  zoomSensitivity: 0.1
-  zoomLimits: {x: 0.5, y: 2}
-  sceneOffset: {x: 0, y: 0, z: 0}
-  sceneRotation: {x: 0, y: 0, z: 0, w: 0}
-  zoom: 1
-  velocity: {x: 0, y: 0, z: 0}
-  initialized: 0
 --- !u!1 &237275514
 GameObject:
   m_ObjectHideFlags: 0
@@ -6281,12 +6266,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   cameraToControl: {fileID: 0}
+  startInThirdPerson: 1
+  firstPersonHeight: 1.6
+  firstPersonForwardOffset: 0.05
+  mouseSensitivity: 0.1
+  minLookAngle: -65
+  maxLookAngle: 65
+  firstPersonSmoothTime: 0.08
   distance: 3
   pivotHeight: 1.6
   shoulderOffset: 0
-  pitch: 1.5
-  followSmoothTime: 0.06
-  rotationSmoothTime: 0.1
+  pitch: 10
+  followSmoothTime: 1
+  rotationSmoothTime: 0.5
   maxRotationSpeed: 90
   collisionMask:
     serializedVersion: 2
