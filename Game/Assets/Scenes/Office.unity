@@ -6342,8 +6342,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpyMovement
   walkSpeed: 1.6
-  runSpeed: 3.5
-  crouchSpeed: 0.8
+  runSpeed: 3.2
+  crouchSpeed: 0.75
   rotationSpeed: 10
   acceleration: 10
   deceleration: 14
@@ -6422,7 +6422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStealth
   standingHeight: 1.1
   crouchingHeight: 0.6
-  runSpeedThreshold: 2.6
+  runSpeedThreshold: 2.4
 --- !u!114 &1542348475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6437,7 +6437,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NoiseEmitter
   crouchRadius: 1.5
   walkRadius: 4
-  runRadius: 9
+  runRadius: 8
   crouchInterval: 0.8
   walkInterval: 0.55
   runInterval: 0.35
