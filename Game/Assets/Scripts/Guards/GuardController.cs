@@ -20,6 +20,10 @@ public class GuardController : MonoBehaviour
     // Raised once when a guard catches the player. GameManager listens to it (defeat).
     public static event System.Action PlayerCaught;
 
+    // All guards in the scene (the HUD uses it to show the alert level)
+    public static readonly List<GuardController> All = new List<GuardController>();
+    public GuardState CurrentState => currentState;
+
     [Header("Guard State")]
     [SerializeField] private GuardState currentState = GuardState.Patrol;
 
@@ -89,12 +93,14 @@ public class GuardController : MonoBehaviour
 
     private void OnEnable()
     {
+        All.Add(this);
         if (hearing != null) hearing.NoiseHeard += OnNoiseHeard;
         AlertManager.Alerted += OnAlertReceived;
     }
 
     private void OnDisable()
     {
+        All.Remove(this);
         if (hearing != null) hearing.NoiseHeard -= OnNoiseHeard;
         AlertManager.Alerted -= OnAlertReceived;
     }
