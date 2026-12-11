@@ -6167,6 +6167,7 @@ GameObject:
   - component: {fileID: 1542348470}
   - component: {fileID: 1542348473}
   - component: {fileID: 1542348474}
+  - component: {fileID: 1542348475}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6274,6 +6275,25 @@ MonoBehaviour:
   standingHeight: 1.1
   crouchingHeight: 0.6
   runSpeedThreshold: 2.6
+--- !u!114 &1542348475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542348468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92e928b5c5d3fbe40afc79e2b45d4b97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NoiseEmitter
+  crouchRadius: 1.5
+  walkRadius: 4
+  runRadius: 9
+  crouchInterval: 0.8
+  walkInterval: 0.55
+  runInterval: 0.35
+  logFootsteps: 0
 --- !u!1001 &1581101158
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6954,8 +6974,13 @@ MonoBehaviour:
   investigateSpeed: 3
   chaseSpeed: 3
   suspiciousDuration: 3
+  turnSpeed: 180
+  catchDistance: 1.2
+  repathInterval: 0.15
   searchDuration: 5
-  enableKeyboardTests: 1
+  searchPointCount: 3
+  searchRadius: 4
+  searchPointWait: 2
 --- !u!114 &1674800842
 MonoBehaviour:
   m_ObjectHideFlags: 0
