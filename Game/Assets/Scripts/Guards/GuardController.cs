@@ -250,7 +250,7 @@ public class GuardController : MonoBehaviour
         ChangeState(GuardState.Suspicious, "heard a noise " + distance.ToString("F1") + " m away");
     }
 
-    private void OnAlertReceived(Vector3 position, GuardController source)
+    private void OnAlertReceived(Vector3 position, Component source)
     {
         if (caught || source == this || currentState == GuardState.Chase) return;
 
