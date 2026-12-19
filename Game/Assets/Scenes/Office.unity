@@ -1519,6 +1519,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1656741971}
+    - targetCorrespondingSourceObject: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1656741972}
   m_SourcePrefab: {fileID: 100100000, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
 --- !u!4 &370253303 stripped
 Transform:
@@ -3686,6 +3689,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1405987801}
+    - targetCorrespondingSourceObject: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1405987802}
   m_SourcePrefab: {fileID: 100100000, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
 --- !u!1 &860707038
 GameObject:
@@ -6385,6 +6391,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardLook
   tint: {r: 1, g: 0.7019608, b: 0.6509804, a: 1}
+--- !u!114 &1405987802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405987787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e744a0b9b9b88a94a807065fdff87a40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardVoice
+  grumbleClips: []
+  grumbleVolume: 0.308
+  grumbleInterval: {x: 8, y: 18}
+  screamClips:
+  - {fileID: 8300000, guid: 2f042082b4dcfbc44aee78774935d53f, type: 3}
+  screamVolume: 0.503
+  screamCooldown: 10
+  voicePitch: 1.283
+  minDistance: 2
+  maxDistance: 25
 --- !u!1001 &1418764400
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7693,6 +7721,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardLook
   tint: {r: 0.7019608, g: 0.8, b: 1, a: 1}
+--- !u!114 &1656741972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656741963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e744a0b9b9b88a94a807065fdff87a40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuardVoice
+  grumbleClips:
+  - {fileID: 8300000, guid: 6714221dfca4d2d44abcb5c78f729929, type: 3}
+  grumbleVolume: 0.7
+  grumbleInterval: {x: 8, y: 18}
+  screamClips:
+  - {fileID: 8300000, guid: 2f042082b4dcfbc44aee78774935d53f, type: 3}
+  screamVolume: 0.8
+  screamCooldown: 4
+  voicePitch: 0.8
+  minDistance: 2
+  maxDistance: 25
 --- !u!1 &1672414597
 GameObject:
   m_ObjectHideFlags: 0
