@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System;
 
@@ -27,6 +26,7 @@ public class ReturnState : IState
         }
 
         nearestWaypointIndex = FindNearestWaypoint();
+        guard.CurrentWaypointIndex = nearestWaypointIndex;   // the patrol resumes from here
 
         guard.agent.SetDestination(
             guard.waypoints[nearestWaypointIndex].position
@@ -40,8 +40,7 @@ public class ReturnState : IState
         if (guard.waypoints == null || guard.waypoints.Length == 0)
             return;
 
-        if (!guard.agent.pathPending &&
-            guard.agent.remainingDistance <= guard.agent.stoppingDistance + 0.1f)
+        if (guard.HasArrived())
         {
             Debug.Log("[" + guard.name + "] Return -> Patrol: back on patrol route");
             onFinished?.Invoke();
