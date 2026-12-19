@@ -3154,7 +3154,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3162,7 +3162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.6
+      value: 1.6000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: aa3360c7d8fd4a94dba6e5ba586c49e5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5153,8 +5153,8 @@ Light:
   serializedVersion: 12
   m_Type: 2
   m_Color: {r: 0.9622642, g: 0.93497765, b: 0.5176471, a: 1}
-  m_Intensity: 1.5
-  m_Range: 6
+  m_Intensity: 1
+  m_Range: 3
   m_SpotAngle: 65
   m_InnerSpotAngle: 6
   m_CookieSize2D: {x: 0.5, y: 0.5}
