@@ -3,6 +3,7 @@
 First/third-person short stealth game made in Unity. You play a spy who must steal a secret file from an office and reach the exit without being caught by two patrolling guards.
 
 **Authors:** Salma Akjij (GitHub `salma-akj`) and Sara Aitoufel (GitHub `SaraAitoufel`)
+
 **Unity version:** 6000.3.26f1 (Unity 6) – URP, Input System, AI Navigation
 
 ## How to open the project
