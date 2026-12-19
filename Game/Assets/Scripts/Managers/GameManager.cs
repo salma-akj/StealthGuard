@@ -32,13 +32,15 @@ public class GameManager : MonoBehaviour
 
     void OnEnable()
     {
-        GuardController.PlayerCaught += OnPlayerCaught;
+    GuardController.PlayerCaught += OnPlayerCaught;
+    GuardAI.PlayerCaught += OnPlayerCaught;
     }
 
     void OnDisable()
     {
-        GuardController.PlayerCaught -= OnPlayerCaught;
-    }
+    GuardController.PlayerCaught -= OnPlayerCaught;
+    GuardAI.PlayerCaught -= OnPlayerCaught;
+   }
 
     void OnDestroy()
     {
