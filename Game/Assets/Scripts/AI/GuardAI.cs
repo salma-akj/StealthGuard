@@ -1,7 +1,7 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 using System;
+using System.Collections.Generic;
 
 public class GuardAI : MonoBehaviour
 {
@@ -37,10 +37,15 @@ public class GuardAI : MonoBehaviour
     private IState currentState;
     private bool playerCaught;
 
-    // Active IState-based guards, read by the existing GameHUD.
-    public static readonly System.Collections.Generic.List<GuardAI> All =
-        new System.Collections.Generic.List<GuardAI>();
+    public static event Action PlayerCaught;
 
+    // All guards using this brain (the HUD reads it to show the alert level)
+    public static readonly List<GuardAI> All = new List<GuardAI>();
+
+    // Shared with the states: the waypoint the guard is going to / patrolling
+    public int CurrentWaypointIndex { get; set; }
+
+    // 0 = calm, 1 = suspicious, 2 = searching, 3 = chasing
     public int AlertLevel
     {
         get
@@ -52,7 +57,17 @@ public class GuardAI : MonoBehaviour
         }
     }
 
-    public static event Action PlayerCaught;
+    // Robust arrival test (also works with stopping distance 0 and does not hang on a blocked path)
+    public bool HasArrived()
+    {
+        if (agent.pathPending) return false;
+
+        float arriveDistance = Mathf.Max(agent.stoppingDistance + 0.1f, 0.4f);
+        if (agent.remainingDistance <= arriveDistance) return true;
+
+        return agent.pathStatus != NavMeshPathStatus.PathComplete &&
+               agent.velocity.sqrMagnitude < 0.01f;
+    }
 
     private void Awake()
     {
@@ -82,12 +97,19 @@ public class GuardAI : MonoBehaviour
             animator.applyRootMotion = false;
 
         stateMachine = new GuardStateMachine();
+
+        // Only ONE brain per guard: the enum brain is switched off if it is still enabled
+        GuardController enumBrain = GetComponent<GuardController>();
+        if (enumBrain != null && enumBrain.enabled)
+        {
+            Debug.LogWarning("[" + name + "] GuardController was enabled next to GuardAI: it is disabled.");
+            enumBrain.enabled = false;
+        }
     }
 
     private void OnEnable()
     {
-        if (!All.Contains(this))
-            All.Add(this);
+        All.Add(this);
 
         if (hearingSensor != null)
             hearingSensor.NoiseHeard += OnNoiseHeard;
@@ -126,6 +148,9 @@ public class GuardAI : MonoBehaviour
             Debug.LogWarning("[" + name + "] Animator is missing!");
         }
 
+        // Two guards must not block each other: different avoidance priorities
+        agent.avoidancePriority = UnityEngine.Random.Range(30, 70);
+
         ChangeState(new PatrolState(this), "starting patrol");
     }
 
@@ -137,7 +162,7 @@ public class GuardAI : MonoBehaviour
         // Visual detection has priority over other states
         if (!(currentState is ChaseState) &&
             visionSensor != null &&
-            (visionSensor.Spotted || visionSensor.CanSeeNow))
+            visionSensor.Spotted)
         {
             lastKnownPosition = visionSensor.LastSeenPosition;
 
@@ -284,7 +309,7 @@ public class GuardAI : MonoBehaviour
 
         // Do not interrupt a visual detection
         if (visionSensor != null &&
-            (visionSensor.Spotted || visionSensor.CanSeeNow))
+            visionSensor.Spotted)
             return;
 
         lastKnownPosition = position;
