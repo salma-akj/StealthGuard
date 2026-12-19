@@ -1426,11 +1426,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 944173187}
     m_Modifications:
+    - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: viewAngle
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: viewDistance
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7
+      value: -9.29903
       objectReference: {fileID: 0}
     - target: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1438,7 +1446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.9
+      value: -8.77478
       objectReference: {fileID: 0}
     - target: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1473,6 +1481,10 @@ PrefabInstance:
       value: Guard_01
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: patrolSpeed
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: 'waypoints.Array.data[0]'
       value: 
       objectReference: {fileID: 509705546}
@@ -1493,6 +1505,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+--- !u!4 &370253303 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+  m_PrefabInstance: {fileID: 370253302}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &370738548
 GameObject:
   m_ObjectHideFlags: 0
@@ -3539,11 +3556,11 @@ PrefabInstance:
       objectReference: {fileID: 1542348469}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: viewAngle
-      value: 45
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: forgetTime
-      value: 1.4
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: viewDistance
@@ -3604,6 +3621,10 @@ PrefabInstance:
     - target: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_Name
       value: Guard_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421395414615660429, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: hearingMultiplier
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_Enabled
@@ -3971,6 +3992,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 370253303}
   - {fileID: 1405987788}
   - {fileID: 1542348469}
   m_Father: {fileID: 0}
@@ -6307,11 +6329,11 @@ MonoBehaviour:
   - {fileID: 1255126908}
   - {fileID: 960800406}
   - {fileID: 84015868}
-  patrolSpeed: 1.2
-  waitTime: 2.5
+  patrolSpeed: 1
+  waitTime: 3
   lookAroundAngle: 50
-  investigateSpeed: 1.8
-  chaseSpeed: 2.4
+  investigateSpeed: 1.6
+  chaseSpeed: 2.3
   catchDistance: 0.8
   suspiciousDuration: 2.3
   searchDuration: 8
@@ -9923,4 +9945,3 @@ SceneRoots:
   - {fileID: 619300022}
   - {fileID: 944173187}
   - {fileID: 1050548172}
-  - {fileID: 370253302}
