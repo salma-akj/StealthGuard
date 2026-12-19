@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Put on the same object as GameManager. Draws the HUD and the Victory / Defeat screens
-// with the built-in GUI, so there is no Canvas to set up.
 [RequireComponent(typeof(GameManager))]
 public class GameHUD : MonoBehaviour
 {
@@ -26,7 +24,6 @@ public class GameHUD : MonoBehaviour
         if (game == null) return;
         BuildStyles();
 
-        // Same layout at any resolution (designed for 1080 px high)
         float scale = Screen.height / 1080f;
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
         float width = Screen.width / scale;
@@ -70,8 +67,6 @@ public class GameHUD : MonoBehaviour
         int worst = 0;
         foreach (GuardController guard in GuardController.All)
         {
-            if (guard == null) continue;
-
             int level = 0;
             switch (guard.CurrentState)
             {
@@ -82,10 +77,10 @@ public class GameHUD : MonoBehaviour
             if (level > worst) worst = level;
         }
 
+        // Guards that use the IState brain (GuardAI)
         foreach (GuardAI guard in GuardAI.All)
         {
-            if (guard != null && guard.AlertLevel > worst)
-                worst = guard.AlertLevel;
+            if (guard.AlertLevel > worst) worst = guard.AlertLevel;
         }
 
         switch (worst)
