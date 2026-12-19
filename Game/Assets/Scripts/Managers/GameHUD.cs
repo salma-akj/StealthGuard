@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(GameManager))]
@@ -7,6 +8,14 @@ public class GameHUD : MonoBehaviour
     private PlayerThrow thrower;
 
     private GUIStyle labelStyle, centerStyle, titleStyle, buttonStyle, hintStyle;
+
+    // One line per guard in the top-right panel
+    private struct GuardStatus
+    {
+        public string name;
+        public int level;   // 0 = calm, 1 = suspicious, 2 = searching, 3 = chasing
+    }
+    private readonly List<GuardStatus> guards = new List<GuardStatus>();
 
     void Awake()
     {
@@ -52,6 +61,9 @@ public class GameHUD : MonoBehaviour
         string alert = AlertLabel(out alertColor);
         DrawText(new Rect(width / 2f - 300, 24, 600, 50), alert, centerStyle, alertColor);
 
+        // Top-right: what EACH guard is doing
+        DrawGuardStatus(width);
+
         // Bottom-center: interaction prompt and messages
         DrawText(new Rect(width / 2f - 500, 860, 1000, 50), game.CurrentPrompt, centerStyle, Color.white);
         DrawText(new Rect(width / 2f - 500, 920, 1000, 50), game.CurrentMessage, centerStyle, new Color(1f, 0.9f, 0.4f));
@@ -60,6 +72,66 @@ public class GameHUD : MonoBehaviour
         DrawText(new Rect(20, 1030, 1400, 36),
                  "Move: W/S, turn: A/D (or arrows)  |  Shift: run  |  Ctrl: crouch  |  E: interact  |  G: throw bottle  |  V: change view",
                  hintStyle, new Color(1f, 1f, 1f, 0.8f));
+    }
+
+    // ------------------------------------------------------------------ Status of each guard
+
+    private void CollectGuards()
+    {
+        guards.Clear();
+
+        // Guards that use the enum brain (GuardController)
+        foreach (GuardController guard in GuardController.All)
+        {
+            int level = 0;
+            switch (guard.CurrentState)
+            {
+                case GuardController.GuardState.Chase:      level = 3; break;
+                case GuardController.GuardState.Search:     level = 2; break;
+                case GuardController.GuardState.Suspicious: level = 1; break;
+            }
+            guards.Add(new GuardStatus { name = guard.name, level = level });
+        }
+
+        // Guards that use the IState brain (GuardAI)
+        foreach (GuardAI guard in GuardAI.All)
+            guards.Add(new GuardStatus { name = guard.name, level = guard.AlertLevel });
+
+        // Same order every frame (Guard_01 first)
+        guards.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.Ordinal));
+    }
+
+    private void DrawGuardStatus(float width)
+    {
+        CollectGuards();
+        if (guards.Count == 0) return;
+
+        const float panelWidth = 470f;
+        const float rowHeight = 44f;
+        float x = width - panelWidth - 20f;
+
+        DrawRect(new Rect(x, 20, panelWidth, 16f + rowHeight * guards.Count), new Color(0f, 0f, 0f, 0.45f));
+
+        for (int i = 0; i < guards.Count; i++)
+        {
+            Color color;
+            string text = GuardLevelText(guards[i].level, out color);
+            float y = 26f + rowHeight * i;
+
+            DrawText(new Rect(x + 16, y, 190, 40), guards[i].name, labelStyle, Color.white);
+            DrawText(new Rect(x + 210, y, panelWidth - 220, 40), text, labelStyle, color);
+        }
+    }
+
+    private static string GuardLevelText(int level, out Color color)
+    {
+        switch (level)
+        {
+            case 3:  color = new Color(1f, 0.25f, 0.25f); return "CHASING!";
+            case 2:  color = new Color(1f, 0.6f, 0.2f);   return "Searching";
+            case 1:  color = new Color(1f, 0.9f, 0.3f);   return "Suspicious";
+            default: color = new Color(0.5f, 1f, 0.5f);   return "Patrolling";
+        }
     }
 
     private string AlertLabel(out Color color)
