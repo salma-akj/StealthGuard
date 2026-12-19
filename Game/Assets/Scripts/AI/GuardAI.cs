@@ -177,6 +177,9 @@ public class GuardAI : MonoBehaviour
 
     private void ChangeState(IState newState, string reason)
     {
+        if (newState == null || currentState == newState)
+            return;
+
         string oldState = currentState == null
             ? "None"
             : currentState.GetType().Name.Replace("State", "");
@@ -250,7 +253,13 @@ public class GuardAI : MonoBehaviour
     {
         if (playerCaught ||
             source == this ||
-            currentState is ChaseState)
+            currentState is ChaseState ||
+            currentState is ReturnState)
+            return;
+
+        // An alert near the current search location must not restart that search.
+        if (currentState is SearchState &&
+            Vector3.Distance(position, lastKnownPosition) < searchRadius)
             return;
 
         // Do not interrupt a visual detection

@@ -13,6 +13,8 @@ public class SearchState : IState
     private int pointsVisited;
     private bool isWaiting;
     private bool hasFinished;
+    private int pointLimit;
+    private float durationLimit;
 
     public SearchState(GuardAI guardAI, Action finishedCallback)
     {
@@ -23,6 +25,8 @@ public class SearchState : IState
     public void Enter()
     {
         searchTimer = 0f;
+        durationLimit = Mathf.Clamp(guard.searchDuration, 0f, 10f);
+        pointLimit = Mathf.Clamp(guard.searchPointCount, 1, 3);
         waitTimer = 0f;
         pointsVisited = 0;
         isWaiting = false;
@@ -43,7 +47,7 @@ public class SearchState : IState
 
         searchTimer += Time.deltaTime;
 
-        if (searchTimer >= guard.searchDuration)
+        if (searchTimer >= durationLimit)
         {
             FinishSearch();
             return;
@@ -75,7 +79,7 @@ public class SearchState : IState
 
     private void SetNextSearchPoint()
     {
-        if (pointsVisited >= guard.searchPointCount)
+        if (pointsVisited >= pointLimit)
         {
             FinishSearch();
             return;
@@ -103,7 +107,13 @@ public class SearchState : IState
         else
         {
             Debug.LogWarning("[" + guard.name + "] Search point not found on NavMesh.");
-            FinishSearch();
+            // Keep the three-point search flow even if sampling fails; the last known
+            // position is still a valid fallback location to investigate.
+            guard.agent.isStopped = false;
+            guard.agent.SetDestination(guard.lastKnownPosition);
+
+            Debug.Log("[" + guard.name + "] Search point " +
+                      pointsVisited + ": fallback to last known position");
         }
     }
 
