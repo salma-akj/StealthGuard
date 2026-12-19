@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 using System;
@@ -66,9 +65,7 @@ public class SearchState : IState
             return;
         }
 
-        if (!guard.agent.pathPending &&
-            guard.agent.hasPath &&
-            guard.agent.remainingDistance <= guard.agent.stoppingDistance + 0.1f)
+        if (guard.HasArrived())
         {
             guard.agent.ResetPath();
 
@@ -79,11 +76,10 @@ public class SearchState : IState
 
     private void SetNextSearchPoint()
     {
+        // Keep visiting new random points (3 per round) until the search timer ends:
+        // the guard searches for the whole duration (10 s), then returns to patrol.
         if (pointsVisited >= pointLimit)
-        {
-            FinishSearch();
-            return;
-        }
+            pointsVisited = 0;
 
         pointsVisited++;
 
