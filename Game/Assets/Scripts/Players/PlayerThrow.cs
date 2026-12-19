@@ -20,11 +20,6 @@ public class PlayerThrow : MonoBehaviour
     [Tooltip("Radius (m) of the noise when the bottle hits something")]
     public float noiseRadius = 10f;
 
-    [Header("Sound")]
-    [Tooltip("Glass smash clips, one is picked at random when the bottle hits something")]
-    public AudioClip[] smashClips;
-    [Range(0f, 1f)] public float smashVolume = 1f;
-
     public int BottlesLeft => bottleCount;
 
     private float nextThrowTime;
@@ -54,8 +49,6 @@ public class PlayerThrow : MonoBehaviour
         ThrowableBottle script = bottle.GetComponent<ThrowableBottle>();
         if (script == null) script = bottle.AddComponent<ThrowableBottle>();
         script.noiseRadius = noiseRadius;
-        script.smashClips = smashClips;
-        script.smashVolume = smashVolume;
 
         // The bottle must not hit the Spy who throws it
         CharacterController controller = GetComponent<CharacterController>();
