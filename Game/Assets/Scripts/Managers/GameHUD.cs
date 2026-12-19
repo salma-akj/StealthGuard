@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(GameManager))]
 public class GameHUD : MonoBehaviour
@@ -17,6 +18,10 @@ public class GameHUD : MonoBehaviour
     }
     private readonly List<GuardStatus> guards = new List<GuardStatus>();
 
+    // Stats shown on the end screen
+    private int timesSpotted;
+    private bool anyChasing;
+
     void Awake()
     {
         game = GetComponent<GameManager>();
@@ -26,6 +31,20 @@ public class GameHUD : MonoBehaviour
     {
         Transform player = PlayerLocator.Find();
         if (player != null) thrower = player.GetComponent<PlayerThrow>();
+    }
+
+    void Update()
+    {
+        if (game == null || game.State != GameManager.GameState.Playing) return;
+
+        CollectGuards();
+
+        bool chasing = false;
+        foreach (GuardStatus guard in guards)
+            if (guard.level == 3) chasing = true;
+
+        if (chasing && !anyChasing) timesSpotted++;     // a new chase has just started
+        anyChasing = chasing;
     }
 
     void OnGUI()
@@ -45,8 +64,11 @@ public class GameHUD : MonoBehaviour
 
     private void DrawHud(float width)
     {
-        // Top-left panel: objective, bottles, time
-        DrawRect(new Rect(20, 20, 640, 140), new Color(0f, 0f, 0f, 0.45f));
+        // Red pulsing frame while a guard is chasing
+        DrawDangerFrame(width);
+
+        // Top-left panel: objective, bottles, time, times spotted
+        DrawRect(new Rect(20, 20, 640, 182), new Color(0f, 0f, 0f, 0.45f));
 
         string objective = game.HasFile ? "Objective: reach the EXIT" : "Objective: steal the SECRET FILE";
         DrawText(new Rect(36, 28, 620, 40), objective, labelStyle, game.HasFile ? new Color(0.5f, 1f, 0.5f) : Color.white);
@@ -55,6 +77,9 @@ public class GameHUD : MonoBehaviour
         DrawText(new Rect(36, 70, 620, 40), bottles, labelStyle, Color.white);
 
         DrawText(new Rect(36, 112, 620, 40), "Time: " + game.ElapsedTime.ToString("F0") + " s", labelStyle, Color.white);
+
+        DrawText(new Rect(36, 154, 620, 40), "Times spotted: " + timesSpotted, labelStyle,
+                 timesSpotted == 0 ? new Color(0.5f, 1f, 0.5f) : Color.white);
 
         // Top-center: alert level of the guards
         Color alertColor;
@@ -172,16 +197,86 @@ public class GameHUD : MonoBehaviour
 
         DrawRect(new Rect(0, 0, width, 1080), new Color(0f, 0f, 0f, 0.75f));
 
-        DrawText(new Rect(0, 280, width, 130), won ? "MISSION COMPLETE" : "YOU WERE CAUGHT",
+        DrawText(new Rect(0, 230, width, 130), won ? "MISSION COMPLETE" : "YOU WERE CAUGHT",
                  titleStyle, won ? new Color(0.5f, 1f, 0.5f) : new Color(1f, 0.3f, 0.3f));
 
-        DrawText(new Rect(0, 430, width, 50), "Time: " + game.ElapsedTime.ToString("F1") + " s", centerStyle, Color.white);
+        DrawText(new Rect(0, 380, width, 50),
+                 "Time: " + game.ElapsedTime.ToString("F1") + " s     Times spotted: " + timesSpotted,
+                 centerStyle, Color.white);
 
-        if (GUI.Button(new Rect(width / 2f - 330, 600, 300, 80), "Restart (R)", buttonStyle))
-            game.Restart();
+        if (won)
+        {
+            Color rankColor;
+            string rank = Rank(out rankColor);
+            DrawText(new Rect(0, 445, width, 60), "Rank: " + rank, centerStyle, rankColor);
+        }
 
-        if (GUI.Button(new Rect(width / 2f + 30, 600, 300, 80), "Quit", buttonStyle))
-            game.QuitGame();
+        // Which buttons make sense depends on the scene order in the Build Settings:
+        // 0 = main menu, 1 = level 1, 2 = level 2 ...
+        int level = SceneManager.GetActiveScene().buildIndex;
+        bool inBuild = level >= 1;
+        bool hasNext = won && inBuild && level + 1 < SceneManager.sceneCountInBuildSettings;
+
+        string[] labels;
+        if (hasNext) labels = new[] { "Next level", "Restart (R)", "Main menu", "Quit" };
+        else if (inBuild) labels = new[] { "Restart (R)", "Main menu", "Quit" };
+        else labels = new[] { "Restart (R)", "Quit" };
+
+        const float buttonWidth = 300f;
+        const float gap = 30f;
+        float total = labels.Length * buttonWidth + (labels.Length - 1) * gap;
+        float x = (width - total) / 2f;
+
+        for (int i = 0; i < labels.Length; i++)
+        {
+            if (GUI.Button(new Rect(x + i * (buttonWidth + gap), 640, buttonWidth, 80), labels[i], buttonStyle))
+                OnEndButton(labels[i], level);
+        }
+    }
+
+    private void OnEndButton(string label, int level)
+    {
+        switch (label)
+        {
+            case "Next level":  LoadScene(level + 1); break;
+            case "Main menu":   LoadScene(0); break;
+            case "Quit":        game.QuitGame(); break;
+            default:            game.Restart(); break;
+        }
+    }
+
+    private static void LoadScene(int buildIndex)
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(buildIndex);
+    }
+
+    // S = never spotted, A = once, B = 2-3 times, C = more
+    private string Rank(out Color color)
+    {
+        if (timesSpotted == 0) { color = new Color(1f, 0.85f, 0.2f); return "S"; }
+        if (timesSpotted == 1) { color = new Color(0.5f, 1f, 0.5f);  return "A"; }
+        if (timesSpotted <= 3) { color = Color.white;                return "B"; }
+        color = new Color(1f, 0.6f, 0.4f);
+        return "C";
+    }
+
+    // Red pulsing border: layered bars give a soft fade towards the centre
+    private void DrawDangerFrame(float width)
+    {
+        if (!anyChasing) return;
+
+        float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 7f);
+        Color color = new Color(1f, 0f, 0f, 0.06f + 0.08f * pulse);
+
+        for (int i = 1; i <= 4; i++)
+        {
+            float t = 28f * i;
+            DrawRect(new Rect(0, 0, width, t), color);
+            DrawRect(new Rect(0, 1080f - t, width, t), color);
+            DrawRect(new Rect(0, 0, t, 1080), color);
+            DrawRect(new Rect(width - t, 0, t, 1080), color);
+        }
     }
 
     // ------------------------------------------------------------------ Drawing helpers
