@@ -7164,8 +7164,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepSounds
   walkClips:
-  - {fileID: 8300000, guid: d812a611872dc394a906b667fbb2c550, type: 3}
-  runClips: []
+  - {fileID: 8300000, guid: 2e78ad0e1c1873f4aa2a63a60e6b86c1, type: 3}
+  runClips:
+  - {fileID: 8300000, guid: 4bd467a2099f93644b241caa3d80d2c7, type: 3}
   crouchClips: []
   crouchVolume: 0.2
   walkVolume: 0.5
