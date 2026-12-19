@@ -239,11 +239,19 @@ public class GuardController : MonoBehaviour
     {
         if (caught || currentState == GuardState.Chase) return;
 
+        if (currentState == GuardState.Search)
+        {
+            // A new noise must not cancel the active search route.
+            Debug.Log("[" + name + "] Noise heard during Search; continuing the current search.");
+            return;
+        }
+
         noisePosition = position;
 
         if (currentState == GuardState.Suspicious)
         {
-            stateTimer = 0f;    // a new noise: keep listening and turn toward the newest one
+            // Track the newest noise without restarting the suspicious timer.
+            Debug.Log("[" + name + "] Additional noise during Suspicious; updating focus without restarting the timer.");
             return;
         }
 
@@ -254,11 +262,17 @@ public class GuardController : MonoBehaviour
     {
         if (caught || source == this || currentState == GuardState.Chase) return;
 
-        // Already searching near this position: do not restart the search every second
-        if (currentState == GuardState.Search &&
-            Vector3.Distance(position, lastKnownPosition) < searchRadius) return;
-
         lastKnownPosition = position;
+
+        if (currentState == GuardState.Search)
+        {
+            // Recenter the active search without changing state or resetting its timer.
+            BeginSearch(position);
+            Debug.Log("[" + name + "] Search updated from alert by " + source.name +
+                      "; continuing Search with its current timer.");
+            return;
+        }
+
         ChangeState(GuardState.Search, "alert from " + source.name);
     }
 
@@ -393,6 +407,7 @@ public class GuardController : MonoBehaviour
 
         searchIndex = 0;
         searchWaiting = false;
+        searchWaitTimer = 0f;
         agent.SetDestination(searchTargets[0]);
     }
 
