@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PatrolState : IState
@@ -15,10 +16,7 @@ public class PatrolState : IState
 
     public void Enter()
     {
-        // Continue from the waypoint the guard was going to (not always from waypoint 0)
-        currentWaypointIndex = (guard.waypoints != null && guard.waypoints.Length > 0)
-            ? Mathf.Clamp(guard.CurrentWaypointIndex, 0, guard.waypoints.Length - 1)
-            : 0;
+        currentWaypointIndex = 0;
         isWaiting = false;
         waitTimer = 0f;
 
@@ -59,7 +57,8 @@ public class PatrolState : IState
             return;
         }
 
-        if (guard.HasArrived())
+        if (!guard.agent.pathPending &&
+            guard.agent.remainingDistance <= guard.agent.stoppingDistance + 0.1f)
         {
             isWaiting = true;
             waitTimer = 0f;
