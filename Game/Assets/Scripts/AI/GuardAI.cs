@@ -37,6 +37,21 @@ public class GuardAI : MonoBehaviour
     private IState currentState;
     private bool playerCaught;
 
+    // Active IState-based guards, read by the existing GameHUD.
+    public static readonly System.Collections.Generic.List<GuardAI> All =
+        new System.Collections.Generic.List<GuardAI>();
+
+    public int AlertLevel
+    {
+        get
+        {
+            if (currentState is ChaseState) return 3;
+            if (currentState is SearchState) return 2;
+            if (currentState is SuspiciousState) return 1;
+            return 0;
+        }
+    }
+
     public static event Action PlayerCaught;
 
     private void Awake()
@@ -71,6 +86,9 @@ public class GuardAI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (!All.Contains(this))
+            All.Add(this);
+
         if (hearingSensor != null)
             hearingSensor.NoiseHeard += OnNoiseHeard;
 
@@ -79,6 +97,8 @@ public class GuardAI : MonoBehaviour
 
     private void OnDisable()
     {
+        All.Remove(this);
+
         if (hearingSensor != null)
             hearingSensor.NoiseHeard -= OnNoiseHeard;
 

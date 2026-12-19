@@ -70,6 +70,8 @@ public class GameHUD : MonoBehaviour
         int worst = 0;
         foreach (GuardController guard in GuardController.All)
         {
+            if (guard == null) continue;
+
             int level = 0;
             switch (guard.CurrentState)
             {
@@ -78,6 +80,12 @@ public class GameHUD : MonoBehaviour
                 case GuardController.GuardState.Suspicious: level = 1; break;
             }
             if (level > worst) worst = level;
+        }
+
+        foreach (GuardAI guard in GuardAI.All)
+        {
+            if (guard != null && guard.AlertLevel > worst)
+                worst = guard.AlertLevel;
         }
 
         switch (worst)
