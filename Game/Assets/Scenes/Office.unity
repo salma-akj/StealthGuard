@@ -2339,6 +2339,56 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlertManager
   cooldown: 1
+--- !u!1 &581911935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 581911936}
+  - component: {fileID: 581911937}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &581911936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581911935}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1050548172}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &581911937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581911935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dbf3845f064d8b49a0eeea91e857f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicManager
+  normalMusic: {fileID: 8300000, guid: d8c72cfcf46c8b24ab2f4f5fc191468a, type: 3}
+  chaseMusic: {fileID: 8300000, guid: 7e3790d40e4408040832e586903f76e7, type: 3}
+  normalVolume: 0.861
+  chaseVolume: 0.45
+  fadeTime: 1
+  chaseLingerTime: 2
 --- !u!1001 &598233196
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4520,6 +4570,7 @@ Transform:
   m_Children:
   - {fileID: 544189660}
   - {fileID: 1307658661}
+  - {fileID: 581911936}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1052790241
@@ -6404,7 +6455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardVoice
   grumbleClips: []
-  grumbleVolume: 0.308
+  grumbleVolume: 0.2
   grumbleInterval: {x: 8, y: 18}
   screamClips:
   - {fileID: 8300000, guid: 2f042082b4dcfbc44aee78774935d53f, type: 3}
@@ -7757,13 +7808,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GuardVoice
   grumbleClips:
   - {fileID: 8300000, guid: 6714221dfca4d2d44abcb5c78f729929, type: 3}
-  grumbleVolume: 0.7
+  grumbleVolume: 0.4
   grumbleInterval: {x: 8, y: 18}
   screamClips:
   - {fileID: 8300000, guid: 2f042082b4dcfbc44aee78774935d53f, type: 3}
-  screamVolume: 0.8
+  screamVolume: 0.869
   screamCooldown: 4
-  voicePitch: 0.8
+  voicePitch: 0.905
   minDistance: 2
   maxDistance: 25
 --- !u!1 &1672414597
