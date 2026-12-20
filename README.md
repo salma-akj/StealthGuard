@@ -124,9 +124,6 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 
 ### Guard Character
 ![Guard Character](Screenshots/guard-character.png)
-## 🎬 Game Demo
-
-Watch the gameplay demonstration of **StealthGuard** to discover the game mechanics, stealth system, guard AI behaviors, and mission objectives.
 
 ## 🎬 Game Demo
 
