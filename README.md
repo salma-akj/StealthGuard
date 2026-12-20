@@ -124,7 +124,45 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 
 ### Guard Character
 ![Guard Character](Screenshots/guard-character.png)
+## Project Level
 
+**Level 2 – Advanced (Approfondissement)**
+
+StealthGuard is a Level 2 Unity project that applies the concepts learned during the course and introduces more advanced game development techniques.
+
+The project includes:
+
+- **AI Navigation (NavMesh):** Guards navigate through the office and follow patrol routes.
+- **Finite State Machines:** Guards have different states: Patrol, Suspicious, Chase, Search, and Return.
+- **Vision System:** Guards detect the player using a field of view, detection distance, and raycasts to check obstacles.
+- **Hearing System:** Guards can hear sounds made by the player, such as footsteps and thrown bottles.
+- **Guard Communication:** Both guards can share alerts and react to the same event.
+- **Stealth Mechanics:** The player can crouch, run, hide, and distract guards using bottles.
+
+These features make StealthGuard an advanced project that demonstrates the use of AI, physics, C# scripting, and gameplay systems in Unity.
+
+## Screenshots – Level 2 Features
+
+### 1. Main Environment
+![Main Environment](Screenshots/main-environment.png)
+
+### 2. Guard Patrol
+![Guard Patrol](Screenshots/guard-patrol.png)
+
+### 3. Guard Chase – Player Detected
+![Guard Chase](Screenshots/guard-chase.png)
+
+### 4. Mission Complete
+![Mission Complete](Screenshots/victory.png)
+
+### 5. Mission Failed
+![Mission Failed](Screenshots/defeat.png)
+
+### 6. Player Character – Spy
+![Spy Character](Screenshots/spy-character.png)
+
+### 7. Guard Character
+![Guard Character](Screenshots/guard-character.png)
 ## 🎬 Game Demo
 
 Watch the gameplay demonstration of **StealthGuard**!
