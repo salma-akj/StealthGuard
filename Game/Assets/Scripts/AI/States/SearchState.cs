@@ -24,7 +24,7 @@ public class SearchState : IState
     public void Enter()
     {
         searchTimer = 0f;
-        durationLimit = Mathf.Clamp(guard.searchDuration, 0f, 10f);
+        durationLimit = 10f;
         pointLimit = Mathf.Clamp(guard.searchPointCount, 1, 3);
         waitTimer = 0f;
         pointsVisited = 0;
