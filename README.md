@@ -101,7 +101,7 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 ![Main Environment](screenshots/main-environment.webp)
 
 ### Stealth Gameplay — Undetected
-![Stealth gameplay: both guards are patrolling and the player remains undetected](screenshots/main-environment.webp)
+![Stealth Gameplay - Undetected](screenshots/guard-patrol.webp)
 
 ### Guard Patrol
 ![Guard Patrol](screenshots/guard-patrol.webp)
@@ -115,14 +115,13 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 ### Mission Failed
 ![Mission Failed](screenshots/defeat.webp)
 
-## Characters
+##  Characters
 
 ### Player Character — Spy
 ![Spy Character](screenshots/spy-character.webp)
 
 ### Guard Character
 ![Guard Character](screenshots/guard-character.webp)
-
 ## Download
 
 You can download the playable version of StealthGuard here:
