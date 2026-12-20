@@ -98,30 +98,32 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 ##  Screenshots & Gameplay
 
 ### Main Environment
-![Main Environment](screenshots/main-environment.webp)
+![Main Environment](Screenshots/main-environment.png)
 
 ### Stealth Gameplay — Undetected
-![Stealth Gameplay - Undetected](screenshots/guard-patrol.webp)
+![Stealth Gameplay](Screenshots/guard-patrol.png)
 
 ### Guard Patrol
-![Guard Patrol](screenshots/guard-patrol.webp)
+![Guard Patrol](Screenshots/guard-patrol.png)
 
 ### Guard Chase — Spotted!
-![Guard Chase](screenshots/guard-chase.webp)
+![Guard Chase](Screenshots/guard-chase.png)
 
 ### Mission Complete
-![Mission Complete](screenshots/victory.webp)
+![Mission Complete](Screenshots/victory.png)
 
 ### Mission Failed
-![Mission Failed](screenshots/defeat.webp)
+![Mission Failed](Screenshots/defeat.png)
+
+---
 
 ##  Characters
 
 ### Player Character — Spy
-![Spy Character](screenshots/spy-character.webp)
+![Spy Character](Screenshots/spy-character.png)
 
 ### Guard Character
-![Guard Character](screenshots/guard-character.webp)
+![Guard Character](Screenshots/guard-character.png)
 ## Download
 
 You can download the playable version of StealthGuard here:
