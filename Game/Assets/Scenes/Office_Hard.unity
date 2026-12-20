@@ -471,13 +471,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoor
   keyId: red
   autoOpen: 1
-  interactDistance: 2
+  openDistance: 1.8
+  closeBehind: 1
+  closeDistance: 2
+  closeDelay: 0.4
+  guardClearance: 2
   style: 0
   slideOffset: {x: 1.5, y: 0, z: 0}
   hingeAngle: 100
   hinge: {fileID: 0}
   openTime: 1.2
   openClip: {fileID: 0}
+  closeClip: {fileID: 0}
   lockedClip: {fileID: 0}
 --- !u!65 &185322478
 BoxCollider:
@@ -500,6 +505,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.2699999, y: 2.345, z: 0.16400005}
   m_Center: {x: -0.0000004768373, y: 1.1725, z: 0.012000001}
+--- !u!114 &185322479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185322473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffff
 --- !u!1 &186154798
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603,11 +1628,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: viewAngle
-      value: 45
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: forgetTime
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: viewDistance
-      value: 10
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: detectionTime
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 2915021253918318920, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1667,11 +1700,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6647433964047475619, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421395414615660429, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: hearingMultiplier
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: waitTime
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: chaseSpeed
+      value: 2.3
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: patrolSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: catchDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: searchDuration
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: investigateSpeed
       value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: searchPointCount
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: suspiciousDuration
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: 'waypoints.Array.data[0]'
@@ -2814,6 +2879,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 05b2aa13c44d5cf4c813d48b90c218bb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 185322477}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 05b2aa13c44d5cf4c813d48b90c218bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 185322479}
   m_SourcePrefab: {fileID: 100100000, guid: 05b2aa13c44d5cf4c813d48b90c218bb, type: 3}
 --- !u!1 &619300021
 GameObject:
@@ -3916,7 +3984,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: forgetTime
-      value: 1.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: viewDistance
@@ -3924,7 +3992,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: detectionTime
-      value: 0.8
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 982327066372966962, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: obstacleMask.m_Bits
@@ -3995,8 +4063,24 @@ PrefabInstance:
       value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: waitTime
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: catchDistance
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: searchDuration
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
+      propertyPath: searchPointCount
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7472787056002763993, guid: 6c02c617b122b1b4da89dbf64fe924b6, type: 3}
       propertyPath: 'waypoints.Array.data[0]'

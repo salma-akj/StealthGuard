@@ -1,11 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Put on the door (the object that fills the doorway).
-// - Closed: the door blocks the player, the guards' sight and (through a NavMeshObstacle) the guards' path.
-// - The player comes close holding the keycard with the same Key Id: the door opens and stays open.
-// Setup: see the guide. The door also needs a NavMesh Modifier with "Ignore From Build" ticked
-// before baking, so the NavMesh goes through the doorway.
 [RequireComponent(typeof(BoxCollider))]
 public class LockedDoor : MonoBehaviour
 {
@@ -16,7 +11,17 @@ public class LockedDoor : MonoBehaviour
     public string keyId = "red";
     [Tooltip("The door opens by itself when you arrive with the card. Untick to press E instead")]
     public bool autoOpen = true;
-    public float interactDistance = 2.0f;
+    [Tooltip("The door opens when the player is closer than this (metres)")]
+    public float openDistance = 2.0f;
+
+    [Header("Closing behind the player")]
+    public bool closeBehind = true;
+    [Tooltip("The door starts to close when the player is farther than this")]
+    public float closeDistance = 3.2f;
+    [Tooltip("Seconds the player must stay away before the door closes")]
+    public float closeDelay = 0.8f;
+    [Tooltip("The door never closes while a guard is closer than this, so nobody is trapped in the doorway")]
+    public float guardClearance = 2.0f;
 
     [Header("Opening")]
     public OpenStyle style = OpenStyle.Slide;
@@ -30,27 +35,34 @@ public class LockedDoor : MonoBehaviour
 
     [Header("Sound (optional)")]
     public AudioClip openClip;
+    public AudioClip closeClip;
     public AudioClip lockedClip;
 
-    public bool IsOpen { get; private set; }
+    public bool IsOpen { get { return wantOpen; } }
 
     private Transform player;
     private Vector3 closedPosition;
     private Quaternion closedRotation;
-    private float progress;               // 0 = closed, 1 = open
-    private float nextLockedMessage;
-    private NavMeshObstacle obstacle;
-    private Collider[] colliders;
+    private Bounds closedBounds;
     private BoxCollider box;
+    private Collider[] colliders;
+    private NavMeshObstacle obstacle;
+
+    private bool wantOpen;
+    private float progress;               // 0 = closed, 1 = open
+    private float farTimer;
+    private float nextLockedSound;
+    private bool unlockedOnce;
 
     void Awake()
     {
         closedPosition = transform.position;
         closedRotation = transform.rotation;
+        box = GetComponent<BoxCollider>();
+        closedBounds = box.bounds;
         colliders = GetComponentsInChildren<Collider>();
 
         // While closed, the door also blocks the guards' NavMesh
-        box = GetComponent<BoxCollider>();
         obstacle = GetComponent<NavMeshObstacle>();
         if (obstacle == null) obstacle = gameObject.AddComponent<NavMeshObstacle>();
         obstacle.shape = NavMeshObstacleShape.Box;
@@ -66,11 +78,10 @@ public class LockedDoor : MonoBehaviour
 
     void Update()
     {
-        if (IsOpen)
-        {
-            if (progress < 1f) Move(progress + Time.deltaTime / Mathf.Max(0.05f, openTime));
-            return;
-        }
+        // Animation towards open (1) or closed (0)
+        float target = wantOpen ? 1f : 0f;
+        if (!Mathf.Approximately(progress, target))
+            Move(Mathf.MoveTowards(progress, target, Time.deltaTime / Mathf.Max(0.05f, openTime)));
 
         GameManager game = GameManager.Instance;
         if (game == null || game.State != GameManager.GameState.Playing) return;
@@ -81,45 +92,69 @@ public class LockedDoor : MonoBehaviour
             if (player == null) return;
         }
 
-        if (DistanceToPlayer() > interactDistance) return;
+        float distance = DistanceTo(player.position);
 
-        if (KeyRing.Has(keyId))
+        if (!wantOpen)
         {
-            if (autoOpen)
+            if (distance > openDistance) return;
+
+            if (KeyRing.Has(keyId))
             {
-                Open();
+                if (autoOpen)
+                {
+                    SetOpen(true);
+                }
+                else
+                {
+                    game.ShowPrompt("Press E to open the door");
+                    var kb = UnityEngine.InputSystem.Keyboard.current;
+                    if (kb != null && kb.eKey.wasPressedThisFrame) SetOpen(true);
+                }
             }
             else
             {
-                game.ShowPrompt("Press E to open the door");
-                var kb = UnityEngine.InputSystem.Keyboard.current;
-                if (kb != null && kb.eKey.wasPressedThisFrame) Open();
+                game.ShowPrompt("Locked. You need the keycard.");
+                if (Time.time >= nextLockedSound)
+                {
+                    nextLockedSound = Time.time + 4f;
+                    if (lockedClip != null) AudioSource.PlayClipAtPoint(lockedClip, transform.position, 1f);
+                }
             }
         }
-        else
+        else if (closeBehind)
         {
-            game.ShowPrompt("Locked. You need the keycard.");
-            if (Time.time >= nextLockedMessage)
+            // Close once the player is away and no guard is standing at the door
+            if (distance > closeDistance && !GuardNearby())
             {
-                nextLockedMessage = Time.time + 4f;
-                if (lockedClip != null) AudioSource.PlayClipAtPoint(lockedClip, transform.position, 1f);
+                farTimer += Time.deltaTime;
+                if (farTimer >= closeDelay) SetOpen(false);
+            }
+            else
+            {
+                farTimer = 0f;
             }
         }
     }
 
-    public void Open()
+    public void SetOpen(bool open)
     {
-        if (IsOpen) return;
-        IsOpen = true;
+        if (wantOpen == open) return;
+        wantOpen = open;
+        farTimer = 0f;
 
-        // Stop blocking the player, the guards' sight and the guards' path
-        foreach (Collider c in colliders) c.enabled = false;
-        obstacle.enabled = false;
+        // Open: nothing blocks any more. Closed: the door blocks the player, the sight and the guards' path.
+        foreach (Collider c in colliders) c.enabled = !open;
+        obstacle.enabled = !open;
 
-        if (openClip != null) AudioSource.PlayClipAtPoint(openClip, transform.position, 1f);
+        AudioClip clip = open ? openClip : closeClip;
+        if (clip != null) AudioSource.PlayClipAtPoint(clip, transform.position, 1f);
 
-        GameManager game = GameManager.Instance;
-        if (game != null) game.ShowMessage("Door unlocked!", 2.5f);
+        if (open && !unlockedOnce)
+        {
+            unlockedOnce = true;
+            GameManager game = GameManager.Instance;
+            if (game != null) game.ShowMessage("Door unlocked!", 2.5f);
+        }
     }
 
     private void Move(float t)
@@ -140,19 +175,30 @@ public class LockedDoor : MonoBehaviour
         }
     }
 
-    private float DistanceToPlayer()
+    // Distance on the floor from a point to the closed door (so wide doors work too)
+    private float DistanceTo(Vector3 point)
     {
-        // Distance from the player to the nearest point of the door (so wide doors work too)
-        Vector3 closest = box.enabled ? box.ClosestPoint(player.position) : transform.position;
-
-        Vector3 delta = player.position - closest;
+        Vector3 delta = point - closedBounds.ClosestPoint(point);
         delta.y = 0f;
         return delta.magnitude;
+    }
+
+    private bool GuardNearby()
+    {
+        foreach (GuardController guard in GuardController.All)
+            if (DistanceTo(guard.transform.position) < guardClearance) return true;
+
+        foreach (GuardAI guard in GuardAI.All)
+            if (DistanceTo(guard.transform.position) < guardClearance) return true;
+
+        return false;
     }
 
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, interactDistance);
+        Gizmos.DrawWireSphere(transform.position, openDistance);
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, closeDistance);
     }
 }
