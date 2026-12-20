@@ -129,7 +129,7 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 
 Watch the gameplay demonstration of **StealthGuard**!
 
-▶️ **[Watch StealthGuard – Game Demo](https://drive.google.com/file/d/11wt7pBjm9nwXN3Fs6oRuSvgN7HIMkBRs/view?usp=sharing)**
+▶️ **[Watch StealthGuard – Game Demo](https://drive.google.com/file/d/1kScd7GHy3djy1JG1jkHB0F5yaISVvHCe/view?usp=sharing)**
 
 The video demonstrates:
 - Player movement and camera switching.
