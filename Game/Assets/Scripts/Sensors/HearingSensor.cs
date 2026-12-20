@@ -28,4 +28,5 @@ public class HearingSensor : MonoBehaviour
 
         NoiseHeard?.Invoke(position, distance);
     }
+    
 }

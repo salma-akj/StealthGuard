@@ -81,5 +81,7 @@ public class NoiseEmitter : MonoBehaviour
         if (!Application.isPlaying || Time.time - lastNoiseTime > 1f) return;
         Gizmos.color = new Color(0.2f, 0.6f, 1f, 1f);
         Gizmos.DrawWireSphere(lastNoisePosition, lastNoiseRadius);
+ 
     }
+    
 }
