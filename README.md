@@ -124,16 +124,19 @@ Conclusion: the enum version was faster to write and is fine for a small number 
 
 ### Guard Character
 ![Guard Character](Screenshots/guard-character.png)
-## Download
+## 🎬 Game Demo
 
-You can download the playable version of StealthGuard here:
+Watch the gameplay demonstration of **StealthGuard** to discover the game mechanics, stealth system, guard AI behaviors, and mission objectives.
 
-**[Download StealthGuard – Google Drive](YOUR_GOOGLE_DRIVE_LINK)**
+## 🎬 Game Demo
 
-The download includes the Windows game build.
+Watch the gameplay demonstration of **StealthGuard**!
 
-### Installation
-1. Download the ZIP file from Google Drive.
-2. Extract the archive.
-3. Open `StealthGuard.exe`.
-4. Enjoy the game!
+▶️ **[Watch StealthGuard – Game Demo](https://drive.google.com/file/d/11wt7pBjm9nwXN3Fs6oRuSvgN7HIMkBRs/view?usp=sharing)**
+
+The video demonstrates:
+- Player movement and camera switching.
+- Guard patrol and detection systems.
+- Stealth mechanics and bottle distractions.
+- Guard chasing behavior.
+- Mission completion and failure.
