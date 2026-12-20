@@ -143,26 +143,19 @@ These features make StealthGuard an advanced project that demonstrates the use o
 
 ## Screenshots – Level 2 Features
 
-### 1. Main Environment
-![Main Environment](Screenshots/main-environment.png)
+## Screenshots
 
-### 2. Guard Patrol
-![Guard Patrol](Screenshots/guard-patrol.png)
+### Secret File Searching
+![Secret File Searching](Screenshots/secret-file-searching.png)
 
-### 3. Guard Chase – Player Detected
-![Guard Chase](Screenshots/guard-chase.png)
+### Guard Chase
+![Guards Chasing Player](Screenshots/guards-chasing-player.png)
 
-### 4. Mission Complete
-![Mission Complete](Screenshots/victory.png)
+### Mission Complete
+![Mission Complete](Screenshots/mission-complete.png)
 
-### 5. Mission Failed
-![Mission Failed](Screenshots/defeat.png)
-
-### 6. Player Character – Spy
-![Spy Character](Screenshots/spy-character.png)
-
-### 7. Guard Character
-![Guard Character](Screenshots/guard-character.png)
+### Mission Failed
+![Mission Failed](Screenshots/mission-failed-caught.png)
 ## 🎬 Game Demo
 
 Watch the gameplay demonstration of **StealthGuard**!
