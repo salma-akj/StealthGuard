@@ -95,4 +95,43 @@ The Spy walks at 1.6 m/s and runs at 3.5 m/s, so running always beats a guard in
 | Debugging | Everything is in one place | Each state can be read and tested on its own |
 
 Conclusion: the enum version was faster to write and is fine for a small number of states. The IState version is cleaner to extend, at the price of more files and a shared context object.
+## Screenshots & Gameplay
 
+Explore the StealthGuard environment and discover the main gameplay features.
+
+### Main Environment
+![Office Environment](screenshots/office.png)
+
+### Secret File
+![Secret File](screenshots/secret-file.png)
+
+### Guard AI – Patrol
+![Guard Patrol](screenshots/guard-patrol.png)
+
+### Guard AI – Chase
+![Guard Chase](screenshots/guard-chase.png)
+
+### First-Person View
+![First Person](screenshots/first-person.png)
+
+### Third-Person View
+![Third Person](screenshots/third-person.png)
+
+### Victory Screen
+![Victory](screenshots/victory.png)
+
+### Defeat Screen
+![Defeat](screenshots/defeat.png)
+## Download
+
+You can download the playable version of StealthGuard here:
+
+**[Download StealthGuard – Google Drive](YOUR_GOOGLE_DRIVE_LINK)**
+
+The download includes the Windows game build.
+
+### Installation
+1. Download the ZIP file from Google Drive.
+2. Extract the archive.
+3. Open `StealthGuard.exe`.
+4. Enjoy the game!
