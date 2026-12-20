@@ -95,33 +95,34 @@ The Spy walks at 1.6 m/s and runs at 3.5 m/s, so running always beats a guard in
 | Debugging | Everything is in one place | Each state can be read and tested on its own |
 
 Conclusion: the enum version was faster to write and is fine for a small number of states. The IState version is cleaner to extend, at the price of more files and a shared context object.
-## Screenshots & Gameplay
-
-Explore the StealthGuard environment and discover the main gameplay features.
+##  Screenshots & Gameplay
 
 ### Main Environment
-![Office Environment](screenshots/office.png)
+![Main Environment](screenshots/main-environment.webp)
 
-### Secret File
-![Secret File](screenshots/secret-file.png)
+### Stealth Gameplay — Undetected
+![Stealth gameplay: both guards are patrolling and the player remains undetected](screenshots/main-environment.webp)
 
-### Guard AI – Patrol
-![Guard Patrol](screenshots/guard-patrol.png)
+### Guard Patrol
+![Guard Patrol](screenshots/guard-patrol.webp)
 
-### Guard AI – Chase
-![Guard Chase](screenshots/guard-chase.png)
+### Guard Chase — Spotted!
+![Guard Chase](screenshots/guard-chase.webp)
 
-### First-Person View
-![First Person](screenshots/first-person.png)
+### Mission Complete
+![Mission Complete](screenshots/victory.webp)
 
-### Third-Person View
-![Third Person](screenshots/third-person.png)
+### Mission Failed
+![Mission Failed](screenshots/defeat.webp)
 
-### Victory Screen
-![Victory](screenshots/victory.png)
+## Characters
 
-### Defeat Screen
-![Defeat](screenshots/defeat.png)
+### Player Character — Spy
+![Spy Character](screenshots/spy-character.webp)
+
+### Guard Character
+![Guard Character](screenshots/guard-character.webp)
+
 ## Download
 
 You can download the playable version of StealthGuard here:
