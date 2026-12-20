@@ -121,7 +121,9 @@ public class SearchState : IState
         hasFinished = true;
         guard.agent.ResetPath();
 
-        Debug.Log("[" + guard.name + "] Search -> Return: search completed");
+        Debug.Log("[" + guard.name + "] Search finished after " 
+          + searchTimer.ToString("F1") 
+          + " seconds. Returning to Patrol.");
 
         onFinished?.Invoke();
     }
