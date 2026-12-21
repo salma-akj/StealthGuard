@@ -62,19 +62,19 @@ Level 2 guard settings (changed in the scene, the rest comes from the Guard pref
 | Mouse | Look around (first person). Esc frees the cursor |
 | R | Restart (after victory or defeat) |
 
-## Testing points
- 
-Each point was checked in the game. Evidence: Console log lines (state changes) and the screenshots / video.
+## Testing Results
+
 | # | Testing point | How it is implemented | How we tested it | Result |
 |---|---|---|---|---|
-| 1 | A guard never sees through walls, outside the cone, or beyond the range | `VisionSensor`: distance test, angle test, and a ray from the eyes that any collider on the *Obstacles* layer blocks | Stood behind a partition in front of a guard; stood just beyond the view distance inside the cone; stood at a large angle to the side at a short distance | TO FILL (OK / explain) |
-| 2 | Every state change is logged with its reason | `ChangeState(newState, reason)` in `GuardController` and `GuardAI` | Read the Console during a full cycle, e.g. `[Guard_02] Patrol -> Chase: saw player at 8.2 m` | TO FILL |
-| 3 | No flicker at the edge of view | Awareness meter: detection time, forget time and a wider cone once the player is spotted (hysteresis) | Stood on the border of the cone and watched the Console: no quick Chase/Search alternation | TO FILL |
-| 4 | After 10 s of searching with no contact, the guard returns to patrol | `Search` state with a 10 s timer, then `Return` | Hid after a chase and waited: `Search -> Return` appears after 10 s, then `Return -> Patrol` | TO FILL |
-| 5 | A noise outside the hearing radius changes nothing; inside, the guard turns | `NoiseEmitter.Emit(position, radius)` and `HearingSensor` (distance <= radius x hearing multiplier) | Threw a bottle (G) far away (nothing) and close to a guard (Suspicious, he turns) | TO FILL |
-| 6 | Two guards answer the same alert without blocking each other | `AlertManager.Alerted` event, random search points, a different `avoidancePriority` per guard | Let one guard chase and watched the other: `Patrol -> Search: alert from Guard_01`; they passed each other in a corridor | TO FILL |
-| 7 | (Level 2) The locked door stops the player, the guards' view and the guards' path until the keycard is used | `LockedDoor`: Box Collider, *Obstacles* layer, `NavMeshObstacle` (Carve) | Tried the door without the keycard, then with it; checked that a guard can use it only after it is open | TO FILL |
- 
+| 1 | A guard never sees through walls, outside the cone, or beyond the range | `VisionSensor`: distance test, angle test, and a ray from the eyes that any collider on the *Obstacles* layer blocks | Stood behind a partition in front of a guard; stood just beyond the view distance inside the cone; stood at a large angle to the side at a short distance | **PASSED** |
+| 2 | Every state change is logged with its reason | `ChangeState(newState, reason)` in `GuardController` and `GuardAI` | Read the Console during a full cycle, e.g. `[Guard_02] Patrol -> Chase: saw player at 8.2 m` | **PASSED** |
+| 3 | No flicker at the edge of view | Awareness meter: detection time, forget time and a wider cone once the player is spotted (hysteresis) | Stood on the border of the cone and watched the Console: no quick Chase/Search alternation | **PASSED** |
+| 4 | After 10 s of searching with no contact, the guard returns to patrol | `Search` state with a 10 s timer, then `Return` | Hid after a chase and waited: `Search -> Return` appears after 10 s, then `Return -> Patrol` | **PASSED** |
+| 5 | A noise outside the hearing radius changes nothing; inside, the guard turns | `NoiseEmitter.Emit(position, radius)` and `HearingSensor` (distance <= radius x hearing multiplier) | Threw a bottle (G) far away (nothing) and close to a guard (Suspicious, he turns) | **PASSED** |
+| 6 | Two guards answer the same alert without blocking each other | `AlertManager.Alerted` event, random search points, a different `avoidancePriority` per guard | Let one guard chase and watched the other: `Patrol -> Search: alert from Guard_01`; they passed each other in a corridor | **PASSED** |
+| 7 | (Level 2) The locked door stops the player, the guards' view and the guards' path until the keycard is used | `LockedDoor`: Box Collider, *Obstacles* layer, `NavMeshObstacle` (Carve) | Tried the door without the keycard, then with it; checked that a guard can use it only after it is open | **PASSED** |
+
+**Overall result: 7/7 testing points passed.**
  
 ## Known bugs and limits
  
@@ -210,7 +210,7 @@ The guards detect the player and activate their chase behavior.
 ### 5. Mission Complete
 The player successfully completes the mission and reaches the exit.
 
-![Mission Complete](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/mission-complete.png)
+![Mission Complete](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/mission-complete.jpeg)
 
 ### 6. Mission Failed
 The player gets caught by the guards and the mission ends.
