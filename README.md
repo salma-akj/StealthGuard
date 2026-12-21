@@ -196,7 +196,7 @@ The player explores the office and searches for the secret file.
 
 After completing the first level, the player reaches the Mission Complete screen. The Next Level button allows the player to continue to the second level.
 
-![Level 1 to Level 2 Transition](Screenshots/level-transition.webp)
+![Level 1 to Level 2 Transition](Screenshots/level-transition.png)
 ### 3. Red Keycard Interaction
 The player approaches the red keycard and can collect it by pressing E.
 
