@@ -188,21 +188,30 @@ These features make StealthGuard an advanced project that demonstrates the use o
 
 ## Screenshots – Level 2 Features
 
-## Screenshots
+### 1. Secret File Searching
+The player explores the office and searches for the secret file.
 
-### Secret File Searching
-![Secret File Searching](Screenshots/secret-file-searching.png)
+![Secret File Searching](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/secret-file-searching.png)
 
-### Guard Chase
-![Guards Chasing Player](Screenshots/guards-chasing-player.png)
+### 2. Red Keycard Interaction
+The player approaches the red keycard and can collect it by pressing E.
 
-### Mission Complete
-![Mission Complete](Screenshots/mission-complete.png)
+![Red Keycard Interaction](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/keycard-interaction.webp)
 
-### Mission Failed
-![Mission Failed](Screenshots/mission-failed-caught.png)
+### 3. Guard Chase
+The guards detect the player and activate their chase behavior.
 
+![Guards Chasing Player](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/guard-spotted-chasing.webp)
 
+### 4. Mission Complete
+The player successfully completes the mission and reaches the exit.
+
+![Mission Complete](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/mission-complete.png)
+
+### 5. Mission Failed
+The player gets caught by the guards and the mission ends.
+
+![Mission Failed](https://github.com/salma-akj/StealthGuard/raw/main/Screenshots/mission-failed-caught.png)
 ## 🎬 Game Demo
 
 Watch the gameplay demonstration of **StealthGuard** (both levels) !
